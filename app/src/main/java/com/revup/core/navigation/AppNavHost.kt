@@ -24,12 +24,13 @@ import com.revup.features.talleres.presentation.TalleresScreen
 
 @Composable
 fun AppNavHost(
+    startDestination: String,
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController()
 ) {
     NavHost(
         navController = navController,
-        startDestination = Routes.Login.route,
+        startDestination = startDestination,
         modifier = modifier
     ) {
         composable(Routes.Login.route) {
