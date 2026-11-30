@@ -15,6 +15,7 @@ class AuthRepositoryImpl @Inject constructor(
     override val user: Flow<Result<User>> = remote.user
     override val token: Flow<String?> = local.token
     override val name: Flow<String?> = local.name
+    override val email: Flow<String?> = local.email
 
     override suspend fun login(email: String, password: String){
         remote.login(email,password)
@@ -31,7 +32,7 @@ class AuthRepositoryImpl @Inject constructor(
 
     private suspend fun saveSessionIfLoggedIn(){
         remote.user.first().onSuccess { user ->
-            local.saveSession(user.token,user.name)
+            local.saveSession(user.token,user.name,user.email)
         }
     }
 
