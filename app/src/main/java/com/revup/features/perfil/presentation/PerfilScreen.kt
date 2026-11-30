@@ -56,9 +56,9 @@ fun PerfilScreen(
     PerfilContent(
         uiState = uiState,
         onTalleres = onTalleres,
-        onMisCoches = onMisCoches,
         onPerfil = onPerfil,
         onMisCitas = onMisCitas,
+        onMisCoches = onMisCoches,
         onReintentar = viewModel::cargarPerfil,
         onCerrarSesion = {
             viewModel.cerrarSesion()
@@ -135,6 +135,7 @@ fun PerfilContent(
                         iniciales = uiState.iniciales,
                         notificaciones = uiState.notificaciones,
                         onMisCitas = onMisCitas,
+                        onMisCoches = onMisCoches,
                         onCerrarSesion = onCerrarSesion
                     )
                 }
@@ -169,6 +170,7 @@ private fun PerfilDatosContent(
     iniciales: String,
     notificaciones: Int,
     onMisCitas: () -> Unit,
+    onMisCoches: () -> Unit,
     onCerrarSesion: () -> Unit
 ) {
     var avisosActivos by remember {
@@ -232,7 +234,8 @@ private fun PerfilDatosContent(
 
                 FilaPerfil(
                     titulo = "Mis coches",
-                    iconoResource = R.drawable.ic_car_tab
+                    iconoResource = R.drawable.ic_car_tab,
+                    onClick = onMisCoches
                 )
 
                 Divider()
