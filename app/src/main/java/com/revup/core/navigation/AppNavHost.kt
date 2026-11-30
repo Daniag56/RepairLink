@@ -143,6 +143,11 @@ fun AppNavHost(
                 onPerfil = {},
                 onMisCitas = {
                     navController.navigate(Routes.MisCitas.route)
+                },
+                onCerrarSesion = {
+                    navController.navigate(Routes.Login.route){
+                        popUpTo(Routes.Talleres.route) {inclusive = true}
+                    }
                 }
             )
         }

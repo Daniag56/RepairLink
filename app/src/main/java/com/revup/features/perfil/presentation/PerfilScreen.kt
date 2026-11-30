@@ -47,6 +47,7 @@ fun PerfilScreen(
     onMisCoches: () -> Unit,
     onPerfil: () -> Unit,
     onMisCitas: () -> Unit,
+    onCerrarSesion: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: PerfilViewModel = hiltViewModel()
 ) {
@@ -59,6 +60,10 @@ fun PerfilScreen(
         onPerfil = onPerfil,
         onMisCitas = onMisCitas,
         onReintentar = viewModel::cargarPerfil,
+        onCerrarSesion = {
+            viewModel.cerrarSesion()
+            onCerrarSesion()
+        },
         modifier = modifier
     )
 }
@@ -71,6 +76,7 @@ fun PerfilContent(
     onPerfil: () -> Unit,
     onReintentar: () -> Unit,
     onMisCitas: () -> Unit,
+    onCerrarSesion: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -128,7 +134,8 @@ fun PerfilContent(
                         correo = uiState.correo,
                         iniciales = uiState.iniciales,
                         notificaciones = uiState.notificaciones,
-                        onMisCitas = onMisCitas
+                        onMisCitas = onMisCitas,
+                        onCerrarSesion = onCerrarSesion
                     )
                 }
 
@@ -161,7 +168,8 @@ private fun PerfilDatosContent(
     correo: String,
     iniciales: String,
     notificaciones: Int,
-    onMisCitas: () -> Unit
+    onMisCitas: () -> Unit,
+    onCerrarSesion: () -> Unit
 ) {
     var avisosActivos by remember {
         mutableStateOf(true)
@@ -275,6 +283,7 @@ private fun PerfilDatosContent(
 
         Card(
             modifier = Modifier.fillMaxWidth()
+                .clickable{onCerrarSesion()}
         ) {
             Row(
                 modifier = Modifier
