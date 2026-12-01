@@ -89,7 +89,7 @@ fun LoginContent(
             }
 
             Row {
-                Text(text = "Repair", fontSize = 34.sp, fontWeight = FontWeight.Bold, color = RepairLinkColors.White)
+                Text(text = "Repair", fontSize = 34.sp, fontWeight = FontWeight.Bold, color = RepairLinkColors.DarkBlueIcon)
                 Text(text = "Link", fontSize = 34.sp, fontWeight = FontWeight.Bold, color = RepairLinkColors.OrangePrimary)
             }
 
