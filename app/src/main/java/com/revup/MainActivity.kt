@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -31,9 +32,11 @@ class MainActivity : ComponentActivity() {
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
             RepairLinkAndroidTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    val arriba = innerPadding.calculateTopPadding()
                     val modifier = Modifier
-                        .consumeWindowInsets(innerPadding)
-                        .padding(innerPadding).fillMaxSize()
+                        .padding(top = arriba)
+                        .consumeWindowInsets(PaddingValues(top = arriba))
+                        .fillMaxSize()
                     when (uiState) {
                         MainUiState.Cargando -> { }
                         MainUiState.SinSesion -> AppNavHost(

@@ -47,6 +47,7 @@ fun PerfilScreen(
     onMisCoches: () -> Unit,
     onPerfil: () -> Unit,
     onMisCitas: () -> Unit,
+    onCerrarSesion: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: PerfilViewModel = hiltViewModel()
 ) {
@@ -55,10 +56,14 @@ fun PerfilScreen(
     PerfilContent(
         uiState = uiState,
         onTalleres = onTalleres,
-        onMisCoches = onMisCoches,
         onPerfil = onPerfil,
         onMisCitas = onMisCitas,
+        onMisCoches = onMisCoches,
         onReintentar = viewModel::cargarPerfil,
+        onCerrarSesion = {
+            viewModel.cerrarSesion()
+            onCerrarSesion()
+        },
         modifier = modifier
     )
 }
@@ -71,6 +76,7 @@ fun PerfilContent(
     onPerfil: () -> Unit,
     onReintentar: () -> Unit,
     onMisCitas: () -> Unit,
+    onCerrarSesion: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -128,7 +134,9 @@ fun PerfilContent(
                         correo = uiState.correo,
                         iniciales = uiState.iniciales,
                         notificaciones = uiState.notificaciones,
-                        onMisCitas = onMisCitas
+                        onMisCitas = onMisCitas,
+                        onMisCoches = onMisCoches,
+                        onCerrarSesion = onCerrarSesion
                     )
                 }
 
@@ -161,7 +169,9 @@ private fun PerfilDatosContent(
     correo: String,
     iniciales: String,
     notificaciones: Int,
-    onMisCitas: () -> Unit
+    onMisCitas: () -> Unit,
+    onMisCoches: () -> Unit,
+    onCerrarSesion: () -> Unit
 ) {
     var avisosActivos by rememberSaveable {
         mutableStateOf(true)
@@ -224,7 +234,8 @@ private fun PerfilDatosContent(
 
                 FilaPerfil(
                     titulo = "Mis coches",
-                    iconoResource = R.drawable.ic_car_tab
+                    iconoResource = R.drawable.ic_car_tab,
+                    onClick = onMisCoches
                 )
 
                 Divider()
@@ -275,6 +286,7 @@ private fun PerfilDatosContent(
 
         Card(
             modifier = Modifier.fillMaxWidth()
+                .clickable{onCerrarSesion()}
         ) {
             Row(
                 modifier = Modifier
