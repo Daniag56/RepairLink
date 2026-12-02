@@ -16,7 +16,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.revup.R
 import com.revup.core.ui.components.BarraInferior
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
-
+import android.Manifest
+import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import com.google.accompanist.permissions.rememberMultiplePermissionsState
+@OptIn(ExperimentalPermissionsApi::class)
 @Composable
 fun TalleresScreen(
     onVerTaller: () -> Unit,
@@ -28,8 +31,23 @@ fun TalleresScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
+    val permisosUbicacion = rememberMultiplePermissionsState(
+        listOf(
+            Manifest.permission.ACCESS_COARSE_LOCATION,
+            Manifest.permission.ACCESS_FINE_LOCATION
+        )
+    )
+
     TalleresContent(
         uiState = uiState,
+        ubicacionConcedida = permisosUbicacion.allPermissionsGranted,
+        onPedirUbicacion = {
+            if (permisosUbicacion.allPermissionsGranted){
+
+            }else{
+                permisosUbicacion.launchMultiplePermissionRequest()
+            }
+        },
         onVerTaller = onVerTaller,
         onTalleres = onTalleres,
         onMisCoches = onMisCoches,
