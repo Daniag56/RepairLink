@@ -16,7 +16,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.revup.R
 import com.revup.core.ui.components.BarraInferior
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
-
+import android.Manifest
+import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import com.google.accompanist.permissions.rememberMultiplePermissionsState
+@OptIn(ExperimentalPermissionsApi::class)
 @Composable
 fun TalleresScreen(
     onVerTaller: () -> Unit,
@@ -28,8 +31,23 @@ fun TalleresScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
+    val permisosUbicacion = rememberMultiplePermissionsState(
+        listOf(
+            Manifest.permission.ACCESS_COARSE_LOCATION,
+            Manifest.permission.ACCESS_FINE_LOCATION
+        )
+    )
+
     TalleresContent(
         uiState = uiState,
+        ubicacionConcedida = permisosUbicacion.allPermissionsGranted,
+        onPedirUbicacion = {
+            if (permisosUbicacion.allPermissionsGranted){
+
+            }else{
+                permisosUbicacion.launchMultiplePermissionRequest()
+            }
+        },
         onVerTaller = onVerTaller,
         onTalleres = onTalleres,
         onMisCoches = onMisCoches,
@@ -42,6 +60,8 @@ fun TalleresScreen(
 @Composable
 fun TalleresContent(
     uiState: TalleresUiState,
+    ubicacionConcedida: Boolean,
+    onPedirUbicacion: ()-> Unit,
     onVerTaller: () -> Unit,
     onTalleres: () -> Unit,
     onMisCoches: () -> Unit,
@@ -66,6 +86,17 @@ fun TalleresContent(
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Bold
             )
+
+            Button(onClick = onPedirUbicacion) {
+                Text("Usar mi ubicación actual")
+            }
+
+            if (ubicacionConcedida){
+                Text(
+                    text = "Ubicación activada",
+                    fontSize = 12.sp
+                )
+            }
 
             Card(
                 modifier = Modifier.fillMaxWidth()
@@ -279,6 +310,8 @@ fun TalleresScreenPreview() {
                     )
                 )
             ),
+            ubicacionConcedida = false,
+            onPedirUbicacion = {},
             onVerTaller = {},
             onTalleres = {},
             onMisCoches = {},
@@ -294,6 +327,8 @@ fun TalleresInitialPreview() {
     RepairLinkAndroidTheme {
         TalleresContent(
             uiState = TalleresUiState.Initial,
+            ubicacionConcedida = false,
+            onPedirUbicacion = {},
             onVerTaller = {},
             onTalleres = {},
             onMisCoches = {},
@@ -309,6 +344,8 @@ fun TalleresLoadingPreview() {
     RepairLinkAndroidTheme {
         TalleresContent(
             uiState = TalleresUiState.Loading,
+            ubicacionConcedida = false,
+            onPedirUbicacion = {},
             onVerTaller = {},
             onTalleres = {},
             onMisCoches = {},
@@ -324,6 +361,8 @@ fun TalleresEmptyPreview() {
     RepairLinkAndroidTheme {
         TalleresContent(
             uiState = TalleresUiState.Empty,
+            ubicacionConcedida = false,
+            onPedirUbicacion = {},
             onVerTaller = {},
             onTalleres = {},
             onMisCoches = {},
@@ -341,6 +380,8 @@ fun TalleresErrorPreview() {
             uiState = TalleresUiState.Error(
                 message = "No se pudieron cargar los talleres"
             ),
+            ubicacionConcedida = false,
+            onPedirUbicacion = {},
             onVerTaller = {},
             onTalleres = {},
             onMisCoches = {},
