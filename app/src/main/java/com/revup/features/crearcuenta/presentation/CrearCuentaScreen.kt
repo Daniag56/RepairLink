@@ -62,6 +62,7 @@ fun CrearCuentaScreen(
         modifier = modifier,
         uiState = uiState,
         nombreState = viewModel.nombreTextFieldState,
+        apellidosState = viewModel.apellidosTextFieldState,
         correoState = viewModel.correoTextFieldState,
         telefonoState = viewModel.telefonoTextFieldState,
         contrasenaState = viewModel.contrasenaTextFieldState,
@@ -78,6 +79,7 @@ private fun CrearCuentaContent(
     modifier: Modifier = Modifier,
     uiState: CrearCuentaUiState = CrearCuentaUiState.Initial,
     nombreState: TextFieldState,
+    apellidosState: TextFieldState,
     correoState: TextFieldState,
     telefonoState: TextFieldState,
     contrasenaState: TextFieldState,
@@ -135,7 +137,7 @@ private fun CrearCuentaContent(
         // Nombre
 
         Text(
-            text = "Nombre y apellidos",
+            text = "Nombre",
             fontSize = 12.sp,
             fontWeight = FontWeight.Medium
         )
@@ -143,14 +145,27 @@ private fun CrearCuentaContent(
         TextField(
             state = nombreState,
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Laura Gómez") },
+            placeholder = { Text("Laura") },
             lineLimits = TextFieldLineLimits.SingleLine,
             shape = RoundedCornerShape(12.dp),
             colors = coloresCampo()
         )
+        //Apellidos
+        Text(
+            text = "Apellidos",
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Medium
+        )
 
-        // Correo electrónico
-
+        TextField(
+            state = apellidosState,
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("Gómez Ruiz") },
+            lineLimits = TextFieldLineLimits.SingleLine,
+            shape = RoundedCornerShape(12.dp),
+            colors = coloresCampo()
+        )
+        //Correo
         Text(
             text = "Correo electrónico",
             fontSize = 12.sp,
@@ -332,6 +347,7 @@ fun CrearCuentaScreenPreview() {
     RepairLinkAndroidTheme {
         CrearCuentaContent(
             nombreState = TextFieldState(),
+            apellidosState = TextFieldState(),
             correoState = TextFieldState(),
             telefonoState = TextFieldState(),
             contrasenaState = TextFieldState(),
