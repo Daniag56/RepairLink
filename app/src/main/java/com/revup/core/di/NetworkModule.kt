@@ -13,6 +13,12 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 class NetworkModule {
+
+    @Provides
+    @Singleton
+    fun provideOkHttpClient(){
+
+    }
     @Provides
     @Singleton
     fun provideRetrofit(): Retrofit {
