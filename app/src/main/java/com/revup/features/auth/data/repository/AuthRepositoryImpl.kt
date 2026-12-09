@@ -21,8 +21,8 @@ class AuthRepositoryImpl @Inject constructor(
         remote.login(email,password)
         saveSessionIfLoggedIn()
     }
-    override suspend fun register(email: String, name: String, password: String){
-        remote.register(email,name,password)
+    override suspend fun register(email: String, name: String,apellido1: String,telefono: String, password: String){
+        remote.register(email,name,apellido1,telefono,password)
         saveSessionIfLoggedIn()
     }
     override suspend fun logout(){

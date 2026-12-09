@@ -1,30 +1,35 @@
 package com.revup.core.di
 
+import com.revup.core.remote.AuthInterceptor
 import com.revup.core.remote.RepairLinkApi
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.create
 import javax.inject.Singleton
-
+import com.revup.BuildConfig
 @Module
 @InstallIn(SingletonComponent::class)
 class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(){
-
+    fun provideOkHttpClient(authInterceptor: AuthInterceptor): OkHttpClient{
+        return OkHttpClient.Builder()
+            .addInterceptor(authInterceptor)
+            .build()
     }
     @Provides
     @Singleton
-    fun provideRetrofit(): Retrofit {
+    fun provideRetrofit(client: OkHttpClient): Retrofit {
         return Retrofit.Builder()
             .addConverterFactory(GsonConverterFactory.create())
-            .baseUrl("http://10.0.2.2:3000/")
+            .baseUrl(BuildConfig.BASE_URL)
+            .client(client)
             .build()
     }
 

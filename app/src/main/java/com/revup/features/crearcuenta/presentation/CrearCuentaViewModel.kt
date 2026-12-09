@@ -24,6 +24,8 @@ class CrearCuentaViewModel @Inject constructor(
     val uiState = _uiState.asStateFlow()
 
     val nombreTextFieldState = TextFieldState()
+
+    val apellidosTextFieldState = TextFieldState()
     val correoTextFieldState = TextFieldState()
     val telefonoTextFieldState = TextFieldState()
     val contrasenaTextFieldState = TextFieldState()
@@ -37,7 +39,9 @@ class CrearCuentaViewModel @Inject constructor(
 
     fun register() {
         val nombre = nombreTextFieldState.text.toString()
+        val apellidos = apellidosTextFieldState.text.toString()
         val correo = correoTextFieldState.text.toString()
+        val telefono = telefonoTextFieldState.text.toString()
         val contrasena = contrasenaTextFieldState.text.toString()
 
         viewModelScope.launch {
@@ -47,6 +51,8 @@ class CrearCuentaViewModel @Inject constructor(
                 repository.register(
                     email = correo,
                     name = nombre,
+                    apellido1 = apellidos,
+                    telefono = telefono,
                     password = contrasena
                 )
 

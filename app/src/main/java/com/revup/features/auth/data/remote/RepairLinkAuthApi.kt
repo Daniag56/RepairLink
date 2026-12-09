@@ -20,6 +20,8 @@ data class RepairLinkLoginBody(
 data class RepairLinkRegisterBody(
     val email: String,
     val name: String,
+    val apellido1: String,
+    val telefono: String,
     val password: String,
 )
 
