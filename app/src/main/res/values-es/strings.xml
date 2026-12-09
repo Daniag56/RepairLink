@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">RepairLink</string>
+    <string name="login_titulo">Iniciar Sesion</string>
+    <string name="login_boton">Entrar</string>
+    <string name="perfil_cerrar_sesion">Cerrar sesión</string>
+    <string name="saludo">Hola</string>
+</resources>
