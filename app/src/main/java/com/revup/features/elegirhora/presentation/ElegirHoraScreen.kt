@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun ElegirHoraScreen(
@@ -113,13 +114,13 @@ fun ElegirHoraContent(
                 Icon(painter = painterResource(R.drawable.ic_left), contentDescription = null)
             }
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = "Jueves 8 de octubre", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.comun_jueves), fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 Text(text = "Talleres Hermanos Ruiz", fontSize = 12.sp)
             }
-            Text(text = "6 libres", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.hora_libres), fontSize = 12.sp, fontWeight = FontWeight.Bold)
         }
 
-        Text(text = "Elige una hora", fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.hora_elige), fontSize = 17.sp, fontWeight = FontWeight.Bold)
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             filasHoras.forEach { fila ->
@@ -136,7 +137,7 @@ fun ElegirHoraContent(
             }
         }
 
-        Text(text = "Motivo de la visita", fontSize = 13.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.hora_motivo), fontSize = 13.sp, fontWeight = FontWeight.Bold)
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             filasMotivos.forEach { fila ->
@@ -152,7 +153,7 @@ fun ElegirHoraContent(
             }
         }
 
-        Text(text = "Vehículo", fontSize = 13.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.comun_vehiculo), fontSize = 13.sp, fontWeight = FontWeight.Bold)
         Card(modifier = Modifier.fillMaxWidth()) {
             Text(
                 text = "Renault Clio 3 · 4821 KLM   ⌄",
@@ -161,10 +162,10 @@ fun ElegirHoraContent(
             )
         }
 
-        Text(text = "Comentario para el taller (opcional)", fontSize = 13.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.hora_comentario), fontSize = 13.sp, fontWeight = FontWeight.Bold)
         OutlinedTextField(
             state = comentarioState,
-            placeholder = { Text(text = "Ej.: chirrían los frenos al parar", fontSize = 14.sp) },
+            placeholder = { Text(stringResource(R.string.hora_comentario_ejemplo), fontSize = 14.sp) },
             lineLimits = TextFieldLineLimits.SingleLine,
             modifier = Modifier.fillMaxWidth()
         )
@@ -175,7 +176,7 @@ fun ElegirHoraContent(
             onClick = { onSolicitarCita() },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = "Solicitar cita · $horaElegida", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.hora_solicitar, horaElegida), fontSize = 16.sp, fontWeight = FontWeight.Bold)
         }
     }
 }

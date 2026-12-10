@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun ElegirDiaScreen(
@@ -98,10 +99,10 @@ fun ElegirDiaContent(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Text(text = "Abierto · cierra a las 19:00", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.comun_abierto), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 Text(text = "⭐ 4,9 (312) · 0,8 km", fontSize = 13.sp)
-                Text(text = "C/ Ejemplo 12 · Taller multimarca", fontSize = 13.sp)
-                Text(text = "Mecánica   Frenos   ITV   Aceite", fontSize = 12.sp)
+                Text(stringResource(R.string.dia_direccion), fontSize = 13.sp)
+                Text(stringResource(R.string.comun_servicios), fontSize = 12.sp)
             }
         }
 
@@ -110,8 +111,8 @@ fun ElegirDiaContent(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(text = "Elige un día", fontSize = 17.sp, fontWeight = FontWeight.Bold)
-            Text(text = "‹  Octubre 2026  ›", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.dia_elige), fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.dia_mes), fontSize = 14.sp, fontWeight = FontWeight.Bold)
         }
 
         Card(modifier = Modifier.fillMaxWidth()) {
@@ -120,7 +121,7 @@ fun ElegirDiaContent(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Row {
-                    listOf("L", "M", "X", "J", "V", "S", "D").forEach { letra ->
+                    listOf(stringResource(R.string.dia_lunes), stringResource(R.string.dia_martes), stringResource(R.string.dia_miercoles), stringResource(R.string.dia_jueves), stringResource(R.string.dia_viernes), stringResource(R.string.dia_sabado), stringResource(R.string.dia_domingo)).forEach { letra ->
                         Text(
                             text = letra,
                             fontSize = 12.sp,
@@ -141,7 +142,7 @@ fun ElegirDiaContent(
             }
         }
 
-        Text(text = "• = pocas horas   ✕ = completo", fontSize = 12.sp)
+        Text(stringResource(R.string.dia_leyenda), fontSize = 12.sp)
 
         Spacer(modifier = Modifier.weight(1f))
 
@@ -151,11 +152,11 @@ fun ElegirDiaContent(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column {
-                Text(text = "Jueves 8 de octubre", fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                Text(text = "6 horas libres", fontSize = 13.sp)
+                Text(stringResource(R.string.comun_jueves), fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.dia_horas_libres), fontSize = 13.sp)
             }
             Button(onClick = { onVerHoras() }) {
-                Text(text = "Ver horas", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.dia_ver_horas), fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
         }
     }

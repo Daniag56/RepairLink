@@ -22,6 +22,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
+import androidx.compose.ui.res.stringResource
+import com.revup.R
 
 @Composable
 fun CitaSolicitadaScreen(
@@ -80,10 +82,10 @@ fun CitaSolicitadaContent(
 
         Text(text = "✓", fontSize = 48.sp, fontWeight = FontWeight.Bold)
 
-        Text(text = "¡Cita solicitada!", fontSize = 26.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.cita_solicitada), fontSize = 26.sp, fontWeight = FontWeight.Bold)
 
         Text(
-            text = "$taller confirmará tu cita en breve. Te avisaremos con una notificación.",
+            stringResource(R.string.cita_confirmara, taller),
             fontSize = 14.sp,
             textAlign = TextAlign.Center
         )
@@ -93,12 +95,12 @@ fun CitaSolicitadaContent(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                FilaDato(nombre = "Taller", valor = taller)
-                FilaDato(nombre = "Día", valor = dia)
-                FilaDato(nombre = "Hora", valor = hora)
-                FilaDato(nombre = "Vehículo", valor = vehiculo)
-                FilaDato(nombre = "Motivo", valor = motivo)
-                Text(text = "Pendiente de confirmar", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                FilaDato(nombre = stringResource(R.string.cita_taller), valor = taller)
+                FilaDato(nombre = stringResource(R.string.cita_dia), valor = dia)
+                FilaDato(nombre = stringResource(R.string.cita_hora), valor = hora)
+                FilaDato(nombre = stringResource(R.string.comun_vehiculo), valor = vehiculo)
+                FilaDato(nombre = stringResource(R.string.cita_motivo), valor = motivo)
+                Text(stringResource(R.string.cita_pendiente), fontSize = 12.sp, fontWeight = FontWeight.Bold)
             }
         }
 
@@ -108,14 +110,14 @@ fun CitaSolicitadaContent(
             onClick = { onVerMisCitas() },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = "Ver mis citas", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.cita_ver_mis_citas), fontSize = 16.sp, fontWeight = FontWeight.Bold)
         }
 
         OutlinedButton(
             onClick = { onVolverInicio() },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = "Volver al inicio", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.cita_volver_inicio), fontSize = 16.sp, fontWeight = FontWeight.Bold)
         }
     }
 }
