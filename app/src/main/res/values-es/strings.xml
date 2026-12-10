@@ -22,8 +22,10 @@
     <string name="inicio_sin_cuenta">¿No tienes cuenta? Regístrate</string>
     <string name="crear_titulo">Crear cuenta</string>
     <string name="crear_subtitulo">Reserva citas en talleres cercanos y sigue tus reparaciones</string>
-    <string name="crear_nombre_apellidos">Nombre y apellidos</string>
-    <string name="crear_nombre_ejemplo">Laura Gómez</string>
+    <string name="crear_nombre">Nombre</string>
+    <string name="crear_nombre_ejemplo">Laura</string>
+    <string name="crear_apellidos">Apellidos</string>
+    <string name="crear_apellidos_ejemplo">Gómez Ruiz</string>
     <string name="crear_correo_ejemplo">laura@correo.com</string>
     <string name="crear_telefono">Teléfono</string>
     <string name="crear_telefono_ejemplo">600 123 456</string>

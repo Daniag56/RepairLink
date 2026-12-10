@@ -22,8 +22,10 @@
     <string name="inicio_sin_cuenta">Don\'t have an account? Sign up</string>
     <string name="crear_titulo">Create account</string>
     <string name="crear_subtitulo">Book appointments at nearby garages and track your repairs</string>
-    <string name="crear_nombre_apellidos">Full name</string>
-    <string name="crear_nombre_ejemplo">Laura Gómez</string>
+    <string name="crear_nombre">First name</string>
+    <string name="crear_nombre_ejemplo">Laura</string>
+    <string name="crear_apellidos">Last name</string>
+    <string name="crear_apellidos_ejemplo">Gómez Ruiz</string>
     <string name="crear_correo_ejemplo">laura@correo.com</string>
     <string name="crear_telefono">Phone</string>
     <string name="crear_telefono_ejemplo">600 123 456</string>

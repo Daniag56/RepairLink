@@ -37,10 +37,12 @@ class RepairLinkDatasource @Inject constructor(
         }
     }
 
-    override suspend fun register(email: String, name: String, password: String) {
+    override suspend fun register(email: String, name: String,apellido1: String,telefono: String, password: String) {
         val response = api.register(registerBody = RepairLinkRegisterBody(
             email = email,
             name = name,
+            apellido1 = apellido1,
+            telefono = telefono,
             password = password,
         ))
 

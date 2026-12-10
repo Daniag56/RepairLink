@@ -64,6 +64,7 @@ fun CrearCuentaScreen(
         modifier = modifier,
         uiState = uiState,
         nombreState = viewModel.nombreTextFieldState,
+        apellidosState = viewModel.apellidosTextFieldState,
         correoState = viewModel.correoTextFieldState,
         telefonoState = viewModel.telefonoTextFieldState,
         contrasenaState = viewModel.contrasenaTextFieldState,
@@ -80,6 +81,7 @@ private fun CrearCuentaContent(
     modifier: Modifier = Modifier,
     uiState: CrearCuentaUiState = CrearCuentaUiState.Initial,
     nombreState: TextFieldState,
+    apellidosState: TextFieldState,
     correoState: TextFieldState,
     telefonoState: TextFieldState,
     contrasenaState: TextFieldState,
@@ -137,7 +139,7 @@ private fun CrearCuentaContent(
         // Nombre
 
         Text(
-            stringResource(R.string.crear_nombre_apellidos),
+            stringResource(R.string.crear_nombre),
             fontSize = 12.sp,
             fontWeight = FontWeight.Medium
         )
@@ -150,9 +152,22 @@ private fun CrearCuentaContent(
             shape = RoundedCornerShape(12.dp),
             colors = coloresCampo()
         )
+        //Apellidos
+        Text(
+            stringResource(R.string.crear_apellidos),
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Medium
+        )
 
-        // Correo electrónico
-
+        TextField(
+            state = apellidosState,
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text(stringResource(R.string.crear_apellidos_ejemplo)) },
+            lineLimits = TextFieldLineLimits.SingleLine,
+            shape = RoundedCornerShape(12.dp),
+            colors = coloresCampo()
+        )
+        //Correo
         Text(
             stringResource(R.string.comun_correo),
             fontSize = 12.sp,
@@ -334,6 +349,7 @@ fun CrearCuentaScreenPreview() {
     RepairLinkAndroidTheme {
         CrearCuentaContent(
             nombreState = TextFieldState(),
+            apellidosState = TextFieldState(),
             correoState = TextFieldState(),
             telefonoState = TextFieldState(),
             contrasenaState = TextFieldState(),
