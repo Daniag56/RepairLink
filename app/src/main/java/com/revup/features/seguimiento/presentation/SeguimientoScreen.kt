@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
+import androidx.compose.ui.res.stringResource
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
@@ -94,36 +95,36 @@ fun SeguimientoContent(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ){
                     Button(onClick = {}, modifier = Modifier.weight(1f)) {
-                        Text("Estado", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.comun_estado), fontWeight = FontWeight.Bold)
                     }
                     Button(onClick = { },modifier = Modifier.weight(1f)) {
-                        Text("Chat", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.comun_chat), fontWeight = FontWeight.Bold)
                     }
                 }
             }
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                PasoSeguimiento("✓", "Coche recibido", "Recibido en el taller · Lun 5 oct · 09:12")
-                PasoSeguimiento("✓", "Revisión completada", "Discos y pastillas al límite · Lun 5 oct · 12:40")
-                PasoSeguimiento("✓", "Presupuesto aceptado", "186,40 € · aceptado desde la app · 13:05")
-                PasoSeguimiento("✓", "Piezas pedidas", "Pastillas y discos delanteros · Mar 6 oct")
+                PasoSeguimiento("✓", stringResource(R.string.seg_recibido), stringResource(R.string.seg_recibido_detalle))
+                PasoSeguimiento("✓", stringResource(R.string.seg_revision), stringResource(R.string.seg_revision_detalle))
+                PasoSeguimiento("✓", stringResource(R.string.seg_presupuesto), stringResource(R.string.seg_presupuesto_detalle))
+                PasoSeguimiento("✓", stringResource(R.string.seg_piezas), stringResource(R.string.seg_piezas_detalle))
 
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically){
                     IconoPaso("🔧")
                     Card(modifier = Modifier.weight(1f)) {
                         Column(modifier = Modifier.padding(12.dp)) {
-                            Text(text = "En reparación", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                            Text(text = "Cambio de pastillas y discos · Fin previsto hoy, 18:00", fontSize = 14.sp)
+                            Text(stringResource(R.string.comun_en_reparacion), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.seg_en_reparacion_detalle), fontSize = 14.sp)
                         }
                     }
                 }
-                PasoSeguimiento("⚑", "Listo para recoger", "Te avisaremos por aquí")
+                PasoSeguimiento("⚑", stringResource(R.string.seg_listo), stringResource(R.string.seg_listo_detalle))
             }
         }
         Button(
             onClick = { },
             modifier = Modifier.fillMaxWidth()
-        ) { Text("Escribir al taller", fontSize = 16.sp)}
+        ) { Text(stringResource(R.string.seg_escribir), fontSize = 16.sp)}
     }}
 }
 

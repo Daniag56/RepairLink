@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.sp
 import com.revup.R
 import com.revup.core.ui.components.BarraInferior
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
+import androidx.compose.ui.res.stringResource
 
 private data class CitaUi(
     val dia: String,
@@ -145,7 +146,7 @@ fun MisCitasContent(
                 Spacer(modifier = Modifier.width(12.dp))
 
                 Text(
-                    text = "Mis citas",
+                    stringResource(R.string.comun_mis_citas),
                     fontSize = 26.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -160,14 +161,14 @@ fun MisCitasContent(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     TabCitas(
-                        texto = "Próximas",
+                        texto = stringResource(R.string.citas_proximas),
                         seleccionada = mostrarProximas,
                         modifier = Modifier.weight(1f),
                         onClick = { mostrarProximas = true }
                     )
 
                     TabCitas(
-                        texto = "Pasadas",
+                        texto = stringResource(R.string.citas_pasadas),
                         seleccionada = !mostrarProximas,
                         modifier = Modifier.weight(1f),
                         onClick = { mostrarProximas = false }

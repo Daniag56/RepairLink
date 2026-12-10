@@ -31,6 +31,8 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
+import androidx.compose.ui.res.stringResource
+import com.revup.R
 
 
 
@@ -138,12 +140,12 @@ fun InicioSesionContent(
         }
         Spacer(modifier = Modifier.height(16.dp))
 
-        Text(text = "Hola de nuevo", fontSize = 26.sp, fontWeight = FontWeight.Bold)
-        Text(text = "Inicia Sesion para ver tus coches y citas", fontSize = 14.sp)
+        Text(stringResource(R.string.inicio_titulo), fontSize = 26.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.inicio_subtitulo), fontSize = 14.sp)
         Spacer(modifier = Modifier.height(16.dp))
 
         OutlinedTextField(
-            label = {Text("Correo electronico")},
+            label = {Text(stringResource(R.string.comun_correo))},
             state = emailState,
             modifier = Modifier.fillMaxWidth(),
             enabled = !isLogginIn,
@@ -151,7 +153,7 @@ fun InicioSesionContent(
             isError = isError
         )
         OutlinedSecureTextField(
-            label = {Text("Contraseña")},
+            label = {Text(stringResource(R.string.comun_contrasena))},
             state = passwordState,
             modifier = Modifier.fillMaxWidth(),
             enabled = !isLogginIn,
@@ -179,7 +181,7 @@ fun InicioSesionContent(
                     strokeWidth = 2.dp
                 )
             }else{
-                Text("Iniciar Sesion", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.comun_iniciar_sesion), fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
         }
         Spacer(modifier = Modifier.height(16.dp))
@@ -187,7 +189,7 @@ fun InicioSesionContent(
             onClick = onRegisterClick,
             enabled = !isLogginIn
         ){
-            Text("¿No tienes cuenta? Registrate")
+            Text(stringResource(R.string.inicio_sin_cuenta))
         }
     } }
 }

@@ -31,6 +31,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
 import com.revup.core.ui.theme.RepairLinkColors
+import androidx.compose.ui.res.stringResource
+import com.revup.R
 
 @Composable
 fun ChatTallerScreen(
@@ -84,7 +86,7 @@ fun ChatTallerScreen(
                     )
 
                     Text(
-                        text = "Talleres Hermanos Ruiz · En línea",
+                        stringResource(R.string.chat_en_linea),
                         fontSize = 12.sp,
                         color = RepairLinkColors.Muted
                     )
@@ -99,7 +101,7 @@ fun ChatTallerScreen(
                         .padding(horizontal = 10.dp, vertical = 7.dp)
                 ) {
                     Text(
-                        text = "En reparación",
+                        stringResource(R.string.comun_en_reparacion),
                         fontSize = 11.sp,
                         color = RepairLinkColors.OrangePrimary,
                         fontWeight = FontWeight.Medium
@@ -131,7 +133,7 @@ fun ChatTallerScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Chat",
+                        stringResource(R.string.comun_chat),
                         fontWeight = FontWeight.SemiBold,
                         color = RepairLinkColors.PetrolBlue
                     )
@@ -144,7 +146,7 @@ fun ChatTallerScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Estado",
+                        stringResource(R.string.comun_estado),
                         color = RepairLinkColors.Muted
                     )
                 }
@@ -168,7 +170,7 @@ fun ChatTallerScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Hoy",
+                        stringResource(R.string.chat_hoy),
                         modifier = Modifier
                             .background(
                                 RepairLinkColors.TealSoft,
@@ -184,7 +186,7 @@ fun ChatTallerScreen(
             // Primer mensaje del taller
             item {
                 MensajeTaller(
-                    texto = "Hemos terminado la revisión. Los discos delanteros están al límite; te recomendamos cambiarlos junto con las pastillas.",
+                    texto = stringResource(R.string.chat_mensaje_1),
                     hora = "12:12"
                 )
             }
@@ -205,7 +207,7 @@ fun ChatTallerScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Presupuesto",
+                            stringResource(R.string.chat_presupuesto),
                             fontSize = 12.sp,
                             color = RepairLinkColors.Muted,
                             modifier = Modifier.weight(1f)
@@ -220,7 +222,7 @@ fun ChatTallerScreen(
                                 .padding(horizontal = 9.dp, vertical = 5.dp)
                         ) {
                             Text(
-                                text = "✓ Aceptado",
+                                stringResource(R.string.chat_aceptado),
                                 fontSize = 11.sp,
                                 color = RepairLinkColors.Success
                             )
@@ -230,7 +232,7 @@ fun ChatTallerScreen(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
-                        text = "Pastillas y discos delanteros",
+                        stringResource(R.string.comun_pastillas_discos),
                         fontSize = 14.sp,
                         color = RepairLinkColors.Ink
                     )
@@ -249,7 +251,7 @@ fun ChatTallerScreen(
             // Mensaje del cliente
             item {
                 MensajeCliente(
-                    texto = "Vale, adelante con el cambio. ¿Para cuándo estaría?",
+                    texto = stringResource(R.string.chat_mensaje_2),
                     hora = "12:50"
                 )
             }
@@ -257,7 +259,7 @@ fun ChatTallerScreen(
             // Respuesta del taller
             item {
                 MensajeTaller(
-                    texto = "Hoy a las 18:00 lo tienes listo.",
+                    texto = stringResource(R.string.chat_mensaje_3),
                     hora = "12:52"
                 )
             }
@@ -265,7 +267,7 @@ fun ChatTallerScreen(
             // Último mensaje del cliente
             item {
                 MensajeCliente(
-                    texto = "Perfecto, gracias.",
+                    texto = stringResource(R.string.chat_mensaje_4),
                     hora = "12:53"
                 )
             }
@@ -314,7 +316,7 @@ fun ChatTallerScreen(
                     decorationBox = { innerTextField ->
                         if (mensajeEscrito.isEmpty()) {
                             Text(
-                                text = "Escribe un mensaje...",
+                                stringResource(R.string.chat_escribe),
                                 color = RepairLinkColors.Muted,
                                 fontSize = 14.sp
                             )

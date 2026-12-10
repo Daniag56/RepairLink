@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun FichaTallerScreen(
@@ -89,13 +90,13 @@ fun FichaTallerContent(
             )
             Column {
                 Text(text = nombre, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                Text(text = "Abierto · cierra a las 19:00", fontSize = 13.sp)
+                Text(stringResource(R.string.comun_abierto), fontSize = 13.sp)
             }
         }
 
-        Text(text = "⭐ 4,9 (312 opiniones) · 0,8 km · C/ Ejemplo 12", fontSize = 13.sp)
+        Text(stringResource(R.string.ficha_valoracion), fontSize = 13.sp)
 
-        Text(text = "Mecánica   Frenos   ITV   Aceite", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.comun_servicios), fontSize = 12.sp, fontWeight = FontWeight.Bold)
 
         Card(modifier = Modifier.fillMaxWidth()) {
             Row(
@@ -105,8 +106,8 @@ fun FichaTallerContent(
             ) {
                 Text(text = "-15%", fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 Column {
-                    Text(text = "Cambio de aceite", fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                    Text(text = "Aceite y filtro · hasta el 30 nov", fontSize = 12.sp)
+                    Text(stringResource(R.string.ficha_cambio_aceite), fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.ficha_oferta), fontSize = 12.sp)
                 }
             }
         }
@@ -116,10 +117,10 @@ fun FichaTallerContent(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(text = "Horario", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                FilaHorario(dias = "Lunes – Viernes", horas = "09:00–14:00 · 16:00–19:00")
-                FilaHorario(dias = "Sábado", horas = "09:00–14:00")
-                FilaHorario(dias = "Domingo", horas = "Cerrado")
+                Text(stringResource(R.string.ficha_horario), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                FilaHorario(dias = stringResource(R.string.ficha_lunes_viernes), horas = "09:00–14:00 · 16:00–19:00")
+                FilaHorario(dias = stringResource(R.string.ficha_sabado), horas = "09:00–14:00")
+                FilaHorario(dias = stringResource(R.string.ficha_domingo), horas = stringResource(R.string.ficha_cerrado))
             }
         }
 
@@ -132,11 +133,11 @@ fun FichaTallerContent(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text(text = "Opiniones", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                    Text(text = "Ver todas", fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.ficha_opiniones), fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.ficha_ver_todas), fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 }
                 Text(text = "⭐⭐⭐⭐⭐", fontSize = 13.sp)
-                Text(text = "«Rápidos y muy claros con el presupuesto.» · Carlos M.", fontSize = 13.sp)
+                Text(stringResource(R.string.ficha_opinion), fontSize = 13.sp)
             }
         }
 
@@ -153,7 +154,7 @@ fun FichaTallerContent(
                 onClick = { onReservarCita() },
                 modifier = Modifier.weight(1f)
             ) {
-                Text(text = "Reservar cita", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.ficha_reservar), fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
         }
     }

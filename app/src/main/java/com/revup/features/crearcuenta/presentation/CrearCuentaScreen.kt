@@ -41,6 +41,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
+import androidx.compose.ui.res.stringResource
+import com.revup.R
 
 @Composable
 fun CrearCuentaScreen(
@@ -120,14 +122,14 @@ private fun CrearCuentaContent(
             }
 
             Text(
-                text = "Crear Cuenta",
+                stringResource(R.string.crear_titulo),
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold
             )
         }
 
         Text(
-            text = "Reserva citas en talleres cercanos y sigue tus reparaciones",
+            stringResource(R.string.crear_subtitulo),
             fontSize = 14.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -137,7 +139,7 @@ private fun CrearCuentaContent(
         // Nombre
 
         Text(
-            text = "Nombre",
+            stringResource(R.string.crear_nombre),
             fontSize = 12.sp,
             fontWeight = FontWeight.Medium
         )
@@ -145,14 +147,14 @@ private fun CrearCuentaContent(
         TextField(
             state = nombreState,
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Laura") },
+            placeholder = { Text(stringResource(R.string.crear_nombre_ejemplo)) },
             lineLimits = TextFieldLineLimits.SingleLine,
             shape = RoundedCornerShape(12.dp),
             colors = coloresCampo()
         )
         //Apellidos
         Text(
-            text = "Apellidos",
+            stringResource(R.string.crear_apellidos),
             fontSize = 12.sp,
             fontWeight = FontWeight.Medium
         )
@@ -160,14 +162,14 @@ private fun CrearCuentaContent(
         TextField(
             state = apellidosState,
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Gómez Ruiz") },
+            placeholder = { Text(stringResource(R.string.crear_apellidos_ejemplo)) },
             lineLimits = TextFieldLineLimits.SingleLine,
             shape = RoundedCornerShape(12.dp),
             colors = coloresCampo()
         )
         //Correo
         Text(
-            text = "Correo electrónico",
+            stringResource(R.string.comun_correo),
             fontSize = 12.sp,
             fontWeight = FontWeight.Medium
         )
@@ -175,7 +177,7 @@ private fun CrearCuentaContent(
         TextField(
             state = correoState,
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("laura@correo.com") },
+            placeholder = { Text(stringResource(R.string.crear_correo_ejemplo)) },
             leadingIcon = {
                 Text(text = "✉", fontSize = 18.sp)
             },
@@ -190,7 +192,7 @@ private fun CrearCuentaContent(
         // Teléfono
 
         Text(
-            text = "Teléfono",
+            stringResource(R.string.crear_telefono),
             fontSize = 12.sp,
             fontWeight = FontWeight.Medium
         )
@@ -198,7 +200,7 @@ private fun CrearCuentaContent(
         TextField(
             state = telefonoState,
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("600 123 456") },
+            placeholder = { Text(stringResource(R.string.crear_telefono_ejemplo)) },
             leadingIcon = {
                 Text(text = "☎", fontSize = 18.sp)
             },
@@ -213,7 +215,7 @@ private fun CrearCuentaContent(
         // Contraseña
 
         Text(
-            text = "Contraseña",
+            stringResource(R.string.comun_contrasena),
             fontSize = 12.sp,
             fontWeight = FontWeight.Medium
         )
@@ -221,7 +223,7 @@ private fun CrearCuentaContent(
         SecureTextField(
             state = contrasenaState,
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Mínimo 8 caracteres") },
+            placeholder = { Text(stringResource(R.string.crear_contrasena_ejemplo)) },
             leadingIcon = {
                 Text(text = "🔒", fontSize = 18.sp)
             },
@@ -257,7 +259,7 @@ private fun CrearCuentaContent(
             )
 
             Text(
-                text = "Acepto las condiciones de uso y la política de privacidad",
+                stringResource(R.string.crear_condiciones),
                 fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -280,9 +282,9 @@ private fun CrearCuentaContent(
         ) {
             Text(
                 text = if (uiState is CrearCuentaUiState.Registering) {
-                    "Creando cuenta..."
+                    stringResource(R.string.crear_creando)
                 } else {
-                    "Crear cuenta"
+                    stringResource(R.string.crear_boton)
                 },
                 fontSize = 16.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -308,13 +310,13 @@ private fun CrearCuentaContent(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "¿Ya tienes cuenta? ",
+                stringResource(R.string.crear_ya_tienes_cuenta),
                 fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             Text(
-                text = "Inicia sesión",
+                stringResource(R.string.crear_inicia_sesion),
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary

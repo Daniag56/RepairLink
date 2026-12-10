@@ -19,6 +19,7 @@ import com.revup.core.ui.theme.RepairLinkAndroidTheme
 import android.Manifest
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
+import androidx.compose.ui.res.stringResource
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
 fun TalleresScreen(
@@ -82,18 +83,18 @@ fun TalleresContent(
         ) {
 
             Text(
-                text = "Talleres cerca de ti",
+                stringResource(R.string.talleres_titulo),
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Bold
             )
 
             Button(onClick = onPedirUbicacion) {
-                Text("Usar mi ubicación actual")
+                Text(stringResource(R.string.talleres_usar_ubicacion))
             }
 
             if (ubicacionConcedida){
                 Text(
-                    text = "Ubicación activada",
+                    stringResource(R.string.talleres_ubicacion_activada),
                     fontSize = 12.sp
                 )
             }
@@ -102,7 +103,7 @@ fun TalleresContent(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "🔍 Buscar taller o servicio",
+                    stringResource(R.string.talleres_buscar),
                     modifier = Modifier.padding(16.dp),
                     fontSize = 14.sp
                 )
@@ -113,15 +114,15 @@ fun TalleresContent(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Button(onClick = {}) {
-                    Text("Todos")
+                    Text(stringResource(R.string.talleres_todos))
                 }
 
                 Button(onClick = {}) {
-                    Text("Mecánica")
+                    Text(stringResource(R.string.talleres_mecanica))
                 }
 
                 Button(onClick = {}) {
-                    Text("Neumáticos")
+                    Text(stringResource(R.string.talleres_neumaticos))
                 }
             }
 
@@ -158,7 +159,7 @@ fun TalleresContent(
 
                 is TalleresUiState.Empty -> {
                     Text(
-                        text = "No hay talleres disponibles",
+                        stringResource(R.string.talleres_vacio),
                         fontSize = 16.sp
                     )
                 }
@@ -175,7 +176,7 @@ fun TalleresContent(
                         Button(
                             onClick = onReintentar
                         ) {
-                            Text("Reintentar")
+                            Text(stringResource(R.string.comun_reintentar))
                         }
                     }
                 }
@@ -212,7 +213,7 @@ fun TallerCard(
             ) {
                 if (taller.destacado) {
                     Text(
-                        text = "⭐ Destacado",
+                        stringResource(R.string.talleres_destacado),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -267,7 +268,7 @@ fun TallerCard(
                     onClick = onVerTaller
                 ) {
                     Text(
-                        text = "Ver calendario",
+                        stringResource(R.string.talleres_ver_calendario),
                         fontSize = 11.sp
                     )
                 }

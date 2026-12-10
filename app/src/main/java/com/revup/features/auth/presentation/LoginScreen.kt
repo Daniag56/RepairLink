@@ -29,6 +29,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.revup.R
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
 import com.revup.core.ui.theme.RepairLinkColors
+import androidx.compose.ui.res.stringResource
 
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
@@ -139,7 +140,7 @@ fun LoginContent(
         Button(
             onClick = {onAcceder()},
             modifier = Modifier.fillMaxWidth()
-        ) { Text("Iniciar sesión", fontSize = 16.sp, fontWeight = FontWeight.Bold)}
+        ) { Text(stringResource(R.string.comun_iniciar_sesion), fontSize = 16.sp, fontWeight = FontWeight.Bold)}
     }
 
     }

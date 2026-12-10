@@ -30,6 +30,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.revup.R
 import com.revup.core.ui.components.BarraInferior
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun MisCochesScreen(
@@ -79,13 +80,13 @@ fun MisCochesContent(
             ) {
                 Column {
                     Text(
-                        text = "Mis coches",
+                        stringResource(R.string.comun_mis_coches),
                         fontSize = 26.sp,
                         fontWeight = FontWeight.Bold
                     )
 
                     Text(
-                        text = "3 vehículos · 2 en el taller",
+                        stringResource(R.string.coches_resumen),
                         fontSize = 13.sp
                     )
                 }
@@ -98,7 +99,7 @@ fun MisCochesContent(
 
                     Spacer(modifier = Modifier.width(4.dp))
 
-                    Text(text = "Añadir")
+                    Text(stringResource(R.string.coches_anadir))
                 }
             }
 
@@ -117,7 +118,7 @@ fun MisCochesContent(
                     )
 
                     Text(
-                        text = "Cita solicitada: Jueves 8 oct, 10:30 en Talleres Hermanos Ruiz",
+                        stringResource(R.string.coches_aviso),
                         fontSize = 13.sp,
                         modifier = Modifier.weight(1f)
                     )
@@ -156,7 +157,7 @@ fun MisCochesContent(
 
                     MisCochesUiState.Empty -> {
                         Text(
-                            text = "No tienes coches registrados"
+                            stringResource(R.string.coches_vacio)
                         )
                     }
 
@@ -172,7 +173,7 @@ fun MisCochesContent(
                             Button(
                                 onClick = onReintentar
                             ) {
-                                Text(text = "Reintentar")
+                                Text(stringResource(R.string.comun_reintentar))
                             }
                         }
                     }
@@ -272,7 +273,7 @@ fun TarjetaCoche(
                 onClick = onVerEstado
             ) {
                 Text(
-                    text = "Ver estado",
+                    stringResource(R.string.coches_ver_estado),
                     fontSize = 12.sp
                 )
             }

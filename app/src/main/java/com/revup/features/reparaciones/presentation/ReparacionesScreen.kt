@@ -9,6 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.revup.R
 
 @Composable
 fun ReparacionesScreen(
@@ -35,18 +37,18 @@ fun ReparacionesScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Mis coches",
+                    stringResource(R.string.comun_mis_coches),
                     fontSize = 26.sp,
                     fontWeight = FontWeight.Bold
                 )
 
                 Button(onClick = {}) {
-                    Text("+ Añadir")
+                    Text(stringResource(R.string.rep_anadir))
                 }
             }
 
             Text(
-                text = "1 vehículos · 0 en el taller",
+                stringResource(R.string.rep_resumen),
                 fontSize = 13.sp
             )
 
@@ -54,7 +56,7 @@ fun ReparacionesScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "✓ Cita solicitada: jueves 8 oct, 10:30 en Talleres Hermanos Ruíz",
+                    stringResource(R.string.rep_aviso),
                     modifier = Modifier.padding(16.dp),
                     fontSize = 13.sp
                 )
@@ -77,7 +79,7 @@ fun ReparacionesScreen(
                         )
 
                         Text(
-                            text = "En reparación",
+                            stringResource(R.string.comun_en_reparacion),
                             fontSize = 12.sp
                         )
                     }
@@ -97,7 +99,7 @@ fun ReparacionesScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "Cambio de pastillas y discos",
+                            stringResource(R.string.comun_cambio_pastillas),
                             fontSize = 12.sp
                         )
 
@@ -124,21 +126,21 @@ fun ReparacionesScreen(
                 selected = false,
                 onClick = { onTalleres() },
                 icon = { Text("🔧") },
-                label = { Text("Talleres") }
+                label = { Text(stringResource(R.string.comun_talleres)) }
             )
 
             NavigationBarItem(
                 selected = true,
                 onClick = { onMisCoches() },
                 icon = { Text("🚗") },
-                label = { Text("Mis coches") }
+                label = { Text(stringResource(R.string.comun_mis_coches)) }
             )
 
             NavigationBarItem(
                 selected = false,
                 onClick = { onPerfil() },
                 icon = { Text("👤") },
-                label = { Text("Perfil") }
+                label = { Text(stringResource(R.string.comun_perfil)) }
             )
         }
     }
