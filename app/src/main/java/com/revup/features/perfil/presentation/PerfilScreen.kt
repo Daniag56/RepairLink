@@ -40,6 +40,7 @@ import com.revup.R
 import com.revup.core.ui.components.BarraInferior
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
 import com.revup.core.ui.theme.RepairLinkColors
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun PerfilScreen(
@@ -102,7 +103,7 @@ fun PerfilContent(
 
                 PerfilUiState.Initial -> {
                     Text(
-                        text = "Preparando perfil...",
+                        stringResource(R.string.perfil_preparando),
                         fontSize = 16.sp
                     )
                 }
@@ -115,7 +116,7 @@ fun PerfilContent(
                         CircularProgressIndicator()
 
                         Text(
-                            text = "Cargando perfil...",
+                            stringResource(R.string.perfil_cargando),
                             fontSize = 16.sp
                         )
                     }
@@ -123,7 +124,7 @@ fun PerfilContent(
 
                 PerfilUiState.Empty -> {
                     Text(
-                        text = "No hay datos de perfil",
+                        stringResource(R.string.perfil_vacio),
                         fontSize = 16.sp
                     )
                 }
@@ -154,7 +155,7 @@ fun PerfilContent(
                         Button(
                             onClick = onReintentar
                         ) {
-                            Text("Reintentar")
+                            Text(stringResource(R.string.comun_reintentar))
                         }
                     }
                 }
@@ -226,14 +227,14 @@ private fun PerfilDatosContent(
             Column {
                 FilaPerfil(
                     icono = "◷",
-                    titulo = "Mis citas",
+                    titulo = stringResource(R.string.comun_mis_citas),
                     onClick = onMisCitas
                 )
 
                 Divider()
 
                 FilaPerfil(
-                    titulo = "Mis coches",
+                    titulo = stringResource(R.string.comun_mis_coches),
                     iconoResource = R.drawable.ic_car_tab,
                     onClick = onMisCoches
                 )
@@ -242,17 +243,17 @@ private fun PerfilDatosContent(
 
                 FilaPerfil(
                     "●",
-                    "Notificaciones",
+                    stringResource(R.string.perfil_notificaciones),
                     notificaciones
                 )
 
                 Divider()
 
-                FilaPerfil("◇", "Privacidad y seguridad")
+                FilaPerfil("◇", stringResource(R.string.perfil_privacidad))
 
                 Divider()
 
-                FilaPerfil("?", "Ayuda")
+                FilaPerfil("?", stringResource(R.string.perfil_ayuda))
             }
         }
 
@@ -266,7 +267,7 @@ private fun PerfilDatosContent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Avisos en el móvil",
+                    stringResource(R.string.perfil_avisos),
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.weight(1f)
                 )
@@ -302,7 +303,7 @@ private fun PerfilDatosContent(
                 )
 
                 Text(
-                    text = "Cerrar sesión",
+                    stringResource(R.string.perfil_cerrar_sesion),
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.error
                 )

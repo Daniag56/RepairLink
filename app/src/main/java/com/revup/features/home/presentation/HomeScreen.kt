@@ -9,6 +9,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
+import androidx.compose.ui.res.stringResource
+import com.revup.R
 
 @Composable
 fun HomeScreen(
@@ -21,10 +23,10 @@ fun HomeScreen(
     ) {
 
         Column {
-            Text(text = "Menú principal")
+            Text(stringResource(R.string.home_titulo))
 
             Button(onClick = { onMisCoches() }) {
-                Text(text = "Mis reparaciones")
+                Text(stringResource(R.string.home_reparaciones))
             }
         }
 
@@ -36,21 +38,21 @@ fun HomeScreen(
                 selected = false,
                 onClick = { onTalleres() },
                 icon = { Text("🔧") },
-                label = { Text("Talleres") }
+                label = { Text(stringResource(R.string.comun_talleres)) }
             )
 
             NavigationBarItem(
                 selected = false,
                 onClick = { onMisCoches() },
                 icon = { Text("🚗") },
-                label = { Text("Mis coches") }
+                label = { Text(stringResource(R.string.comun_mis_coches)) }
             )
 
             NavigationBarItem(
                 selected = false,
                 onClick = { onPerfil() },
                 icon = { Text("👤") },
-                label = { Text("Perfil") }
+                label = { Text(stringResource(R.string.comun_perfil)) }
             )
         }
     }

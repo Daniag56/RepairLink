@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun BarraInferior(
@@ -36,7 +37,7 @@ fun BarraInferior(
                         contentDescription = null
                     )
                 },
-                label = { Text("Talleres") }
+                label = { Text(stringResource(R.string.comun_talleres)) }
             )
 
             NavigationBarItem(
@@ -48,7 +49,7 @@ fun BarraInferior(
                         contentDescription = null
                     )
                 },
-                label = { Text("Mis coches") }
+                label = { Text(stringResource(R.string.comun_mis_coches)) }
             )
             NavigationBarItem(
                 selected = seleccionada == "Perfil",
@@ -59,7 +60,7 @@ fun BarraInferior(
                         contentDescription = null
                     )
                 },
-                label = { Text("Perfil") }
+                label = { Text(stringResource(R.string.comun_perfil)) }
             )
         }
     }
