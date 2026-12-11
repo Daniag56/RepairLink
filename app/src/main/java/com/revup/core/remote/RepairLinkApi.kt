@@ -1,5 +1,6 @@
 package com.revup.core.remote
 
 import com.revup.features.auth.data.remote.RepairLinkAuthApi
+import com.revup.features.talleres.data.remote.RepairLinkTalleresApi
 
-interface RepairLinkApi: RepairLinkAuthApi
+interface RepairLinkApi: RepairLinkAuthApi, RepairLinkTalleresApi

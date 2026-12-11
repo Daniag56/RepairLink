@@ -7,12 +7,15 @@ import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import androidx.lifecycle.viewModelScope
+import com.revup.features.talleres.data.repository.TalleresRepository
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.delay
+
 
 
 @HiltViewModel
-class TalleresViewModel @Inject constructor() : ViewModel() {
+class TalleresViewModel @Inject constructor(
+    private val repository: TalleresRepository
+) : ViewModel() {
 
     //Variable que guarda el estado de la pantalla (para usar el StateFlow)
     private val _uiState = MutableStateFlow<TalleresUiState>(value = TalleresUiState.Initial)
@@ -20,37 +23,22 @@ class TalleresViewModel @Inject constructor() : ViewModel() {
     // Variable pública para que la pantalla observe el estado
     val uiState = _uiState.asStateFlow()
 
-
-    val talleresDeEjemplo = listOf(
-        TallerUi(
-            nombre = "Talleres Hermanos Ruiz",
-            destacado = true,
-            valoracion = 4.9,
-            numeroResenas = 312,
-            distancia = "0,8 km",
-            direccion = "C/ Ejemplo 12",
-            servicios = listOf("Mecánica", "Frenos", "ITV", "Aceite"),
-            disponibilidad = "Hoy 16:30"
-        ),
-        TallerUi(
-            nombre = "AutoService Costa",
-            destacado = false,
-            valoracion = 4.8,
-            numeroResenas = 204,
-            distancia = "1,2 km",
-            direccion = "",
-            servicios = emptyList(),
-            disponibilidad = "Mañana · 09:00"
-        )
-    )
     fun cargarTalleres() {
         viewModelScope.launch {
-            _uiState.value = TalleresUiState.Loading
-            //Esta linea la añado para simular que carga pero debe quitarse cuando conectemos con la API
-            delay(1500)
-            _uiState.value = TalleresUiState.Success(
-                talleres = talleresDeEjemplo
-            )
+            _uiState.value  = TalleresUiState.Loading
+            try {
+                val talleres = repository.readAllTalleres()
+
+                if (talleres.isEmpty()){
+                    _uiState.value = TalleresUiState.Empty
+                }else{
+                    _uiState.value = TalleresUiState.Success(
+                        talleres = talleres.map { it.toUi() }
+                    )
+                }
+            }catch (e : Exception){
+                _uiState.value = TalleresUiState.Error("No se han podido cargar los talleres")
+            }
         }
     }
 
