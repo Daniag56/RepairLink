@@ -1,6 +1,7 @@
 package com.revup.features.talleres.di
 
 import com.revup.features.talleres.data.remote.TalleresRemoteDataSource
+import com.revup.features.talleres.data.remote.TalleresRemoteDataSourceImpl
 import com.revup.features.talleres.data.repository.TallerRepositoryImpl
 import com.revup.features.talleres.data.repository.TalleresRepository
 import dagger.Binds
@@ -21,5 +22,5 @@ interface TalleresModule {
 
     @Binds
     @Singleton
-    fun  bindsTalleresRemoteDataSource(ds: TallerRepositoryImpl): TalleresRemoteDataSource
+    fun  bindsTalleresRemoteDataSource(ds: TalleresRemoteDataSourceImpl): TalleresRemoteDataSource
 }

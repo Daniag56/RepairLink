@@ -1,5 +1,7 @@
 package com.revup.features.talleres.presentation
 
+import com.revup.features.talleres.data.Taller
+
 data class TallerUi(
     val nombre: String,
     val destacado: Boolean,
@@ -9,4 +11,15 @@ data class TallerUi(
     val direccion: String,
     val servicios: List<String>,
     val disponibilidad: String
+)
+
+fun Taller.toUi(): TallerUi = TallerUi(
+    nombre = this.nombre,
+    destacado = false,
+    valoracion = this.puntos,
+    numeroResenas = 0,
+    distancia = "",
+    direccion = this.direccion,
+    servicios = listOf(this.tipo),
+    disponibilidad = this.horario
 )
