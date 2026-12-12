@@ -1,5 +1,7 @@
 package com.revup.features.miscoches.presentation
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -7,12 +9,17 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -20,7 +27,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -30,7 +39,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.revup.R
 import com.revup.core.ui.components.BarraInferior
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
-import androidx.compose.ui.res.stringResource
+import com.revup.core.ui.theme.RepairLinkColors
 
 @Composable
 fun MisCochesScreen(
@@ -65,83 +74,121 @@ fun MisCochesContent(
     modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = modifier.fillMaxSize()
+        modifier = modifier
+            .fillMaxSize()
+            .background(RepairLinkColors.Bg)
     ) {
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+
+            // TÍTULO Y BOTÓN AÑADIR
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
                     Text(
-                        stringResource(R.string.comun_mis_coches),
-                        fontSize = 26.sp,
-                        fontWeight = FontWeight.Bold
+                        text = stringResource(R.string.comun_mis_coches),
+                        fontSize = 23.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = RepairLinkColors.PetrolBlue
                     )
 
                     Text(
-                        stringResource(R.string.coches_resumen),
-                        fontSize = 13.sp
+                        text = stringResource(R.string.coches_resumen),
+                        fontSize = 12.sp,
+                        color = RepairLinkColors.Muted
                     )
                 }
 
-                Button(onClick = onAnadirCoche) {
+                Button(
+                    onClick = onAnadirCoche,
+                    modifier = Modifier.height(38.dp),
+                    shape = RoundedCornerShape(50),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = RepairLinkColors.PetrolBlue
+                    ),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                        horizontal = 13.dp,
+                        vertical = 5.dp
+                    )
+                ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_plus),
-                        contentDescription = null
+                        contentDescription = null,
+                        modifier = Modifier.size(15.dp)
                     )
 
                     Spacer(modifier = Modifier.width(4.dp))
 
-                    Text(stringResource(R.string.coches_anadir))
+                    Text(
+                        text = stringResource(R.string.coches_anadir),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
                 }
             }
 
-            Card(
-                modifier = Modifier.fillMaxWidth()
+            // AVISO DE CITA
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        color = RepairLinkColors.SuccessSoft,
+                        shape = RoundedCornerShape(10.dp)
+                    )
+                    .padding(horizontal = 12.dp, vertical = 11.dp),
+                horizontalArrangement = Arrangement.spacedBy(9.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(
-                    modifier = Modifier.padding(16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "✓",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
-                    )
+                Text(
+                    text = "✓",
+                    color = RepairLinkColors.Success,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold
+                )
 
-                    Text(
-                        stringResource(R.string.coches_aviso),
-                        fontSize = 13.sp,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
+                Text(
+                    text = stringResource(R.string.coches_aviso),
+                    modifier = Modifier.weight(1f),
+                    fontSize = 11.sp,
+                    color = RepairLinkColors.Ink,
+                    lineHeight = 14.sp
+                )
             }
 
+            // LISTA DE COCHES Y ESTADOS
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxWidth(),
-                contentAlignment = Alignment.Center
+                    .fillMaxWidth()
             ) {
                 when (uiState) {
 
                     MisCochesUiState.Initial,
                     MisCochesUiState.Loading -> {
-                        CircularProgressIndicator()
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator(
+                                color = RepairLinkColors.PetrolBlue
+                            )
+                        }
                     }
 
                     is MisCochesUiState.Success -> {
                         LazyColumn(
                             modifier = Modifier.fillMaxSize(),
-                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             items(
                                 uiState.coches,
@@ -156,22 +203,34 @@ fun MisCochesContent(
                     }
 
                     MisCochesUiState.Empty -> {
-                        Text(
-                            stringResource(R.string.coches_vacio)
-                        )
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = stringResource(R.string.coches_vacio),
+                                color = RepairLinkColors.Muted,
+                                fontSize = 14.sp
+                            )
+                        }
                     }
 
                     is MisCochesUiState.Error -> {
                         Column(
+                            modifier = Modifier.fillMaxSize(),
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                            verticalArrangement = Arrangement.Center
                         ) {
                             Text(
-                                text = uiState.message
+                                text = uiState.message,
+                                color = RepairLinkColors.Ink
                             )
 
                             Button(
-                                onClick = onReintentar
+                                onClick = onReintentar,
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = RepairLinkColors.PetrolBlue
+                                )
                             ) {
                                 Text(stringResource(R.string.comun_reintentar))
                             }
@@ -196,92 +255,191 @@ fun TarjetaCoche(
     onVerEstado: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // Colores del estado
+    val colorEstado = when (coche.estado) {
+        "En reparación" -> RepairLinkColors.AccentDark
+        "En revisión" -> RepairLinkColors.PetrolBlue
+        "Listo para recoger" -> RepairLinkColors.Success
+        else -> RepairLinkColors.Muted
+    }
+
+    val fondoEstado = when (coche.estado) {
+        "En reparación" -> RepairLinkColors.AccentSoft
+        "En revisión" -> RepairLinkColors.TealSoft
+        "Listo para recoger" -> RepairLinkColors.SuccessSoft
+        else -> RepairLinkColors.Bg
+    }
+
+    val colorProgreso = when (coche.estado) {
+        "En reparación" -> RepairLinkColors.OrangePrimary
+        "En revisión" -> RepairLinkColors.Secondary
+        "Listo para recoger" -> RepairLinkColors.Success
+        else -> RepairLinkColors.PetrolBlue
+    }
+
+    val progreso = if (coche.pasosTotales > 0) {
+        (coche.pasoActual.toFloat() / coche.pasosTotales.toFloat())
+            .coerceIn(0f, 1f)
+    } else {
+        0f
+    }
+
     Card(
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = RepairLinkColors.White
+        ),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = 1.dp
+        )
     ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(11.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_car),
-                        contentDescription = null
-                    )
 
-                    Column {
-                        Text(
-                            text = coche.nombre,
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-
-                        Text(
-                            text = coche.matricula,
-                            fontSize = 12.sp
-                        )
-                    }
-                }
-
-                Text(
-                    text = coche.estado,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically
+            // ICONO DEL COCHE
+            Box(
+                modifier = Modifier
+                    .size(43.dp)
+                    .background(
+                        color = RepairLinkColors.TealSoft,
+                        shape = RoundedCornerShape(9.dp)
+                    ),
+                contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_wrench),
-                    contentDescription = null
-                )
-
-                Text(
-                    text = coche.taller,
-                    fontSize = 13.sp
+                    painter = painterResource(R.drawable.ic_car),
+                    contentDescription = null,
+                    tint = RepairLinkColors.Secondary,
+                    modifier = Modifier.size(21.dp)
                 )
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+            // INFORMACIÓN DEL COCHE
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(5.dp)
             ) {
+
+                // NOMBRE Y ESTADO
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = coche.nombre,
+                        modifier = Modifier.weight(1f),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = RepairLinkColors.PetrolBlue
+                    )
+
+                    Text(
+                        text = coche.estado,
+                        modifier = Modifier
+                            .background(
+                                color = fondoEstado,
+                                shape = RoundedCornerShape(50)
+                            )
+                            .padding(
+                                horizontal = 8.dp,
+                                vertical = 4.dp
+                            ),
+                        color = colorEstado,
+                        fontSize = 9.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
+
+                // MATRÍCULA
                 Text(
-                    text = coche.paso,
-                    fontSize = 13.sp
+                    text = coche.matricula,
+                    modifier = Modifier
+                        .background(
+                            color = RepairLinkColors.Bg,
+                            shape = RoundedCornerShape(5.dp)
+                        )
+                        .padding(
+                            horizontal = 7.dp,
+                            vertical = 3.dp
+                        ),
+                    fontSize = 10.sp,
+                    color = RepairLinkColors.Ink
                 )
 
-                Text(
-                    text = "${coche.pasoActual}/${coche.pasosTotales}",
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
+                // TALLER
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_wrench),
+                        contentDescription = null,
+                        tint = RepairLinkColors.Muted,
+                        modifier = Modifier.size(12.dp)
+                    )
 
-            Button(
-                onClick = onVerEstado
-            ) {
-                Text(
-                    stringResource(R.string.coches_ver_estado),
-                    fontSize = 12.sp
-                )
+                    Text(
+                        text = coche.taller,
+                        fontSize = 10.sp,
+                        color = RepairLinkColors.Muted
+                    )
+                }
+
+                // DESCRIPCIÓN DEL TRABAJO Y PROGRESO NUMÉRICO
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = coche.paso,
+                        modifier = Modifier.weight(1f),
+                        fontSize = 11.sp,
+                        color = RepairLinkColors.Ink
+                    )
+
+                    Spacer(modifier = Modifier.width(5.dp))
+
+                    Text(
+                        text = "${coche.pasoActual}/${coche.pasosTotales}",
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = RepairLinkColors.Ink
+                    )
+                }
+
+                // BARRA DE PROGRESO
+                Canvas(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(4.dp)
+                ) {
+                    drawRoundRect(
+                        color = RepairLinkColors.Line,
+                        cornerRadius = CornerRadius(size.height / 2)
+                    )
+
+                    drawRoundRect(
+                        color = colorProgreso,
+                        size = size.copy(
+                            width = size.width * progreso
+                        ),
+                        cornerRadius = CornerRadius(size.height / 2)
+                    )
+                }
             }
         }
     }
 }
 
-// Preview de Success: conservamos la Preview original
+// PREVIEW PRINCIPAL CON LOS TRES COCHES DEL DISEÑO
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
@@ -299,6 +457,26 @@ fun MisCochesScreenPreview() {
                         paso = "Cambio de pastillas y discos",
                         pasoActual = 5,
                         pasosTotales = 6
+                    ),
+                    CocheUi(
+                        id = 2,
+                        nombre = "SEAT León",
+                        matricula = "7730 HPT",
+                        taller = "AutoService Costa",
+                        estado = "En revisión",
+                        paso = "Diagnóstico en curso",
+                        pasoActual = 2,
+                        pasosTotales = 6
+                    ),
+                    CocheUi(
+                        id = 3,
+                        nombre = "Peugeot 208",
+                        matricula = "1596 MXC",
+                        taller = "Neumáticos y Frenos Delta",
+                        estado = "Listo para recoger",
+                        paso = "Ya puedes pasar a recogerlo",
+                        pasoActual = 6,
+                        pasosTotales = 6
                     )
                 )
             ),
@@ -311,7 +489,7 @@ fun MisCochesScreenPreview() {
     }
 }
 
-// Preview de Initial
+// PREVIEW INITIAL
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
@@ -328,7 +506,7 @@ fun MisCochesInitialPreview() {
     }
 }
 
-// Preview de Loading
+// PREVIEW LOADING
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
@@ -345,7 +523,7 @@ fun MisCochesLoadingPreview() {
     }
 }
 
-// Preview de Empty
+// PREVIEW EMPTY
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
@@ -362,7 +540,7 @@ fun MisCochesEmptyPreview() {
     }
 }
 
-// Preview de Error
+// PREVIEW ERROR
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable

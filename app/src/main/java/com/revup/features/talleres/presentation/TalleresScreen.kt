@@ -1,25 +1,35 @@
 package com.revup.features.talleres.presentation
 
+import android.Manifest
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.revup.R
 import com.revup.core.ui.components.BarraInferior
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
-import android.Manifest
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
-import com.google.accompanist.permissions.rememberMultiplePermissionsState
-import androidx.compose.ui.res.stringResource
+import com.revup.core.ui.theme.RepairLinkColors
+
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
 fun TalleresScreen(
@@ -43,9 +53,7 @@ fun TalleresScreen(
         uiState = uiState,
         ubicacionConcedida = permisosUbicacion.allPermissionsGranted,
         onPedirUbicacion = {
-            if (permisosUbicacion.allPermissionsGranted){
-
-            }else{
+            if (!permisosUbicacion.allPermissionsGranted) {
                 permisosUbicacion.launchMultiplePermissionRequest()
             }
         },
@@ -62,7 +70,7 @@ fun TalleresScreen(
 fun TalleresContent(
     uiState: TalleresUiState,
     ubicacionConcedida: Boolean,
-    onPedirUbicacion: ()-> Unit,
+    onPedirUbicacion: () -> Unit,
     onVerTaller: () -> Unit,
     onTalleres: () -> Unit,
     onMisCoches: () -> Unit,
@@ -70,10 +78,13 @@ fun TalleresContent(
     onReintentar: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    var categoriaSeleccionada by remember {
+        mutableStateOf("Todos")
+    }
+
     Column(
         modifier = modifier.fillMaxSize()
     ) {
-
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -81,54 +92,164 @@ fun TalleresContent(
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-
             Text(
-                stringResource(R.string.talleres_titulo),
+                text = stringResource(R.string.talleres_titulo),
                 fontSize = 26.sp,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = RepairLinkColors.Ink
             )
 
-            Button(onClick = onPedirUbicacion) {
-                Text(stringResource(R.string.talleres_usar_ubicacion))
-            }
-
-            if (ubicacionConcedida){
-                Text(
-                    stringResource(R.string.talleres_ubicacion_activada),
-                    fontSize = 12.sp
-                )
-            }
-
-            Card(
-                modifier = Modifier.fillMaxWidth()
+            Row(
+                modifier = Modifier
+                    .clickable(onClick = onPedirUbicacion),
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    stringResource(R.string.talleres_buscar),
-                    modifier = Modifier.padding(16.dp),
-                    fontSize = 14.sp
+                    text = if (ubicacionConcedida) {
+                        "⌖ Tu ubicación · Ubicación activada"
+                    } else {
+                        "⌖ Tu ubicación · Cerca de ti"
+                    },
+                    fontSize = 12.sp,
+                    color = RepairLinkColors.Muted
                 )
             }
 
+            // Barra de búsqueda con filtros dentro
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        color = RepairLinkColors.White,
+                        shape = RoundedCornerShape(12.dp)
+                    )
+                    .border(
+                        width = 1.dp,
+                        color = RepairLinkColors.Line,
+                        shape = RoundedCornerShape(12.dp)
+                    )
+                    .padding(5.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "⌕",
+                    modifier = Modifier.padding(start = 10.dp),
+                    fontSize = 22.sp,
+                    color = RepairLinkColors.Muted
+                )
+
+                Text(
+                    text = stringResource(R.string.talleres_buscar),
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(start = 8.dp),
+                    fontSize = 14.sp,
+                    color = RepairLinkColors.Muted
+                )
+
+                IconButton(
+                    onClick = {},
+                    modifier = Modifier
+                        .size(44.dp)
+                        .background(
+                            color = RepairLinkColors.PetrolBlue,
+                            shape = RoundedCornerShape(9.dp)
+                        )
+                ) {
+                    Canvas(modifier = Modifier.size(24.dp)) {
+                        val grosor = 2.dp.toPx()
+
+                        drawLine(
+                            color = RepairLinkColors.White,
+                            start = Offset(size.width * 0.15f, size.height * 0.25f),
+                            end = Offset(size.width * 0.85f, size.height * 0.25f),
+                            strokeWidth = grosor
+                        )
+
+                        drawLine(
+                            color = RepairLinkColors.White,
+                            start = Offset(size.width * 0.15f, size.height * 0.5f),
+                            end = Offset(size.width * 0.85f, size.height * 0.5f),
+                            strokeWidth = grosor
+                        )
+
+                        drawLine(
+                            color = RepairLinkColors.White,
+                            start = Offset(size.width * 0.15f, size.height * 0.75f),
+                            end = Offset(size.width * 0.85f, size.height * 0.75f),
+                            strokeWidth = grosor
+                        )
+
+                        drawCircle(
+                            color = RepairLinkColors.White,
+                            radius = 3.dp.toPx(),
+                            center = Offset(size.width * 0.4f, size.height * 0.25f)
+                        )
+
+                        drawCircle(
+                            color = RepairLinkColors.White,
+                            radius = 3.dp.toPx(),
+                            center = Offset(size.width * 0.7f, size.height * 0.5f)
+                        )
+
+                        drawCircle(
+                            color = RepairLinkColors.White,
+                            radius = 3.dp.toPx(),
+                            center = Offset(size.width * 0.3f, size.height * 0.75f)
+                        )
+                    }
+                }
+            }
+
+            // Categorías ovaladas y desplazables
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Button(onClick = {}) {
-                    Text(stringResource(R.string.talleres_todos))
-                }
+                listOf(
+                    "Todos",
+                    "Mecánica",
+                    "Neumáticos"
+                ).forEach { categoria ->
+                    val seleccionado = categoriaSeleccionada == categoria
 
-                Button(onClick = {}) {
-                    Text(stringResource(R.string.talleres_mecanica))
-                }
-
-                Button(onClick = {}) {
-                    Text(stringResource(R.string.talleres_neumaticos))
+                    FilterChip(
+                        selected = seleccionado,
+                        onClick = {
+                            categoriaSeleccionada = categoria
+                        },
+                        label = {
+                            Text(
+                                text = categoria,
+                                color = if (seleccionado) {
+                                    RepairLinkColors.White
+                                } else {
+                                    RepairLinkColors.Black
+                                },
+                                fontSize = 13.sp
+                            )
+                        },
+                        shape = RoundedCornerShape(50),
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = RepairLinkColors.PetrolBlue,
+                            containerColor = RepairLinkColors.White,
+                            selectedLabelColor = RepairLinkColors.White,
+                            labelColor = RepairLinkColors.Black
+                        ),
+                        border = FilterChipDefaults.filterChipBorder(
+                            enabled = true,
+                            selected = seleccionado,
+                            borderColor = RepairLinkColors.Line,
+                            selectedBorderColor = RepairLinkColors.PetrolBlue
+                        )
+                    )
                 }
             }
 
-            // Aquí decidimos qué mostrar según el estado
+            // Estados de la pantalla
             when (uiState) {
-
                 is TalleresUiState.Initial -> {
                     CircularProgressIndicator()
                 }
@@ -159,7 +280,7 @@ fun TalleresContent(
 
                 is TalleresUiState.Empty -> {
                     Text(
-                        stringResource(R.string.talleres_vacio),
+                        text = stringResource(R.string.talleres_vacio),
                         fontSize = 16.sp
                     )
                 }
@@ -173,9 +294,7 @@ fun TalleresContent(
                             fontSize = 16.sp
                         )
 
-                        Button(
-                            onClick = onReintentar
-                        ) {
+                        Button(onClick = onReintentar) {
                             Text(stringResource(R.string.comun_reintentar))
                         }
                     }
@@ -198,80 +317,267 @@ fun TallerCard(
     onVerTaller: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Card(
-        modifier = modifier.fillMaxWidth()
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
+    if (taller.destacado) {
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+        // TARJETA DESTACADA
+        Card(
+            modifier = modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(20.dp),
+            border = androidx.compose.foundation.BorderStroke(
+                width = 1.5.dp,
+                color = RepairLinkColors.OrangePrimary
+            ),
+            colors = CardDefaults.cardColors(
+                containerColor = RepairLinkColors.White
+            )
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth()
             ) {
-                if (taller.destacado) {
+
+                // CABECERA AZUL PETRÓLEO
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(100.dp)
+                        .background(RepairLinkColors.PetrolBlue)
+                        .padding(14.dp)
+                ) {
+                    // Etiqueta naranja arriba a la izquierda
                     Text(
-                        stringResource(R.string.talleres_destacado),
-                        fontSize = 12.sp,
+                        text = "★  ${stringResource(R.string.talleres_destacado)}",
+                        modifier = Modifier
+                            .align(Alignment.TopStart)
+                            .background(
+                                color = RepairLinkColors.OrangePrimary,
+                                shape = RoundedCornerShape(50)
+                            )
+                            .padding(
+                                horizontal = 11.dp,
+                                vertical = 5.dp
+                            ),
+                        color = RepairLinkColors.PetrolBlue,
+                        fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
                     )
+
+                    // Herramienta dentro del círculo a la derecha
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.CenterEnd)
+                            .size(52.dp)
+                            .background(
+                                color = RepairLinkColors.Secondary,
+                                shape = RoundedCornerShape(50)
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_wrench),
+                            contentDescription = null,
+                            tint = RepairLinkColors.White,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
                 }
 
-                Icon(
-                    painter = painterResource(R.drawable.ic_wrench),
-                    contentDescription = null,
-                    modifier = Modifier.size(26.dp)
-                )
-            }
-
-            Text(
-                text = taller.nombre,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold
-            )
-
-            val valoracionTexto =
-                taller.valoracion.toString().replace(".", ",")
-
-            val direccionTexto =
-                if (taller.direccion.isNotBlank()) {
-                    " · ${taller.direccion}"
-                } else {
-                    ""
-                }
-
-            Text(
-                text = "⭐ $valoracionTexto (${taller.numeroResenas}) · ${taller.distancia}$direccionTexto",
-                fontSize = 12.sp
-            )
-
-            if (taller.servicios.isNotEmpty()) {
-                Text(
-                    text = taller.servicios.joinToString("   "),
-                    fontSize = 12.sp
-                )
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "🕒 ${taller.disponibilidad}",
-                    fontSize = 12.sp
-                )
-
-                Button(
-                    onClick = onVerTaller
+                // CUERPO BLANCO DE LA TARJETA
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        stringResource(R.string.talleres_ver_calendario),
-                        fontSize = 11.sp
+                        text = taller.nombre,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = RepairLinkColors.PetrolBlue
+                    )
+
+                    // Valoración, reseñas y distancia
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "★",
+                            color = RepairLinkColors.OrangePrimary,
+                            fontSize = 15.sp
+                        )
+
+                        Spacer(modifier = Modifier.width(4.dp))
+
+                        Text(
+                            text = taller.valoracion.toString().replace(".", ","),
+                            color = RepairLinkColors.Black,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+
+                        Text(
+                            text = " (${taller.numeroResenas}) · ${taller.distancia}" +
+                                    if (taller.direccion.isNotBlank()) {
+                                        " · ${taller.direccion}"
+                                    } else {
+                                        ""
+                                    },
+                            color = RepairLinkColors.Muted,
+                            fontSize = 11.sp
+                        )
+                    }
+
+                    // Servicios
+                    if (taller.servicios.isNotEmpty()) {
+                        Row(
+                            modifier = Modifier.horizontalScroll(
+                                rememberScrollState()
+                            ),
+                            horizontalArrangement = Arrangement.spacedBy(5.dp)
+                        ) {
+                            taller.servicios.forEach { servicio ->
+                                Text(
+                                    text = servicio,
+                                    modifier = Modifier
+                                        .background(
+                                            color = RepairLinkColors.TealSoft,
+                                            shape = RoundedCornerShape(6.dp)
+                                        )
+                                        .padding(
+                                            horizontal = 8.dp,
+                                            vertical = 4.dp
+                                        ),
+                                    color = RepairLinkColors.Muted,
+                                    fontSize = 11.sp
+                                )
+                            }
+                        }
+                    }
+
+                    // Disponibilidad y botón en la misma fila
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            text = "◷  ${taller.disponibilidad}",
+                            color = RepairLinkColors.Success,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium,
+                            modifier = Modifier.weight(1f)
+                        )
+
+                        Button(
+                            onClick = onVerTaller,
+                            modifier = Modifier.height(42.dp),
+                            shape = RoundedCornerShape(10.dp),
+                            contentPadding = PaddingValues(
+                                horizontal = 14.dp,
+                                vertical = 6.dp
+                            ),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = RepairLinkColors.PetrolBlue
+                            )
+                        ) {
+                            Text(
+                                text = stringResource(
+                                    R.string.talleres_ver_calendario
+                                ),
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+    } else {
+
+        // TARJETA NORMAL, MÁS COMPACTA
+        Card(
+            modifier = modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = RepairLinkColors.White
+            )
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                // Icono de herramienta
+                Box(
+                    modifier = Modifier
+                        .size(56.dp)
+                        .background(
+                            color = RepairLinkColors.TealSoft,
+                            shape = RoundedCornerShape(10.dp)
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_wrench),
+                        contentDescription = null,
+                        tint = RepairLinkColors.Secondary,
+                        modifier = Modifier.size(25.dp)
                     )
                 }
+
+                // Información
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        text = taller.nombre,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = RepairLinkColors.PetrolBlue
+                    )
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "★",
+                            color = RepairLinkColors.OrangePrimary,
+                            fontSize = 13.sp
+                        )
+
+                        Spacer(modifier = Modifier.width(3.dp))
+
+                        Text(
+                            text = taller.valoracion.toString().replace(".", ","),
+                            color = RepairLinkColors.Black,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+
+                        Text(
+                            text = " (${taller.numeroResenas}) · ${taller.distancia}",
+                            color = RepairLinkColors.Muted,
+                            fontSize = 11.sp
+                        )
+                    }
+
+                    Text(
+                        text = "◷  ${taller.disponibilidad}",
+                        color = RepairLinkColors.Success,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium
+                    )
+                }
+
+                // Flecha de la tarjeta
+                Text(
+                    text = "›",
+                    color = RepairLinkColors.Muted,
+                    fontSize = 25.sp
+                )
             }
         }
     }
@@ -297,7 +603,7 @@ fun TalleresScreenPreview() {
                             "ITV",
                             "Aceite"
                         ),
-                        disponibilidad = "Hoy 16:30"
+                        disponibilidad = "Hoy · 16:30"
                     ),
                     TallerUi(
                         nombre = "AutoService Costa",
@@ -308,6 +614,16 @@ fun TalleresScreenPreview() {
                         direccion = "",
                         servicios = emptyList(),
                         disponibilidad = "Mañana · 09:00"
+                    ),
+                    TallerUi(
+                        nombre = "Neumáticos y Frenos Delta",
+                        destacado = false,
+                        valoracion = 4.7,
+                        numeroResenas = 158,
+                        distancia = "2,1 km",
+                        direccion = "",
+                        servicios = emptyList(),
+                        disponibilidad = "Hoy · 18:00"
                     )
                 )
             ),
