@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -34,53 +35,8 @@ import com.revup.R
 import com.revup.core.ui.components.BarraInferior
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
 import androidx.compose.ui.res.stringResource
-
-private data class CitaUi(
-    val dia: String,
-    val numero: String,
-    val hora: String,
-    val taller: String,
-    val motivo: String,
-    val coche: String,
-    val estado: String,
-    val accion: String
-)
-
-private val citasProximas = listOf(
-    CitaUi(
-        dia = "JUE",
-        numero = "8",
-        hora = "10:30",
-        taller = "Talleres Hermanos Ruiz",
-        motivo = "Revisión",
-        coche = "Renault Clio 3",
-        estado = "Pendiente de confirmar",
-        accion = "Cancelar"
-    ),
-    CitaUi(
-        dia = "LUN",
-        numero = "12",
-        hora = "16:30",
-        taller = "AutoService Costa",
-        motivo = "Revisión",
-        coche = "SEAT León",
-        estado = "Confirmada",
-        accion = "Cómo llegar"
-    )
-)
-
-private val citasPasadas = listOf(
-    CitaUi(
-        dia = "VIE",
-        numero = "2",
-        hora = "09:00",
-        taller = "Neumáticos y Frenos Delta",
-        motivo = "Neumáticos",
-        coche = "Peugeot 208",
-        estado = "Completada",
-        accion = "Valorar"
-    )
-)
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun MisCitasScreen(
@@ -88,9 +44,13 @@ fun MisCitasScreen(
     onTalleres: () -> Unit,
     onMisCoches: () -> Unit,
     onPerfil: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: MisCitasViewModel = hiltViewModel()
 ) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
     MisCitasContent(
+        uiState = uiState,
         onVolver = onVolver,
         onTalleres = onTalleres,
         onMisCoches = onMisCoches,
@@ -101,6 +61,7 @@ fun MisCitasScreen(
 
 @Composable
 fun MisCitasContent(
+    uiState: MisCitasUiState,
     onVolver: () -> Unit,
     onTalleres: () -> Unit,
     onMisCoches: () -> Unit,
@@ -176,17 +137,29 @@ fun MisCitasContent(
                 }
             }
 
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                if (mostrarProximas) {
-                    items(citasProximas) { cita ->
-                        CitaCard(cita = cita)
-                    }
-                } else {
-                    items(citasPasadas) { cita ->
-                        CitaCard(cita = cita)
+            when (uiState) {
+                is MisCitasUiState.Initial, is MisCitasUiState.Loading -> {
+                    CircularProgressIndicator()
+                }
+
+                is MisCitasUiState.Error -> {
+                    Text(text = uiState.message)
+                }
+
+                is MisCitasUiState.Success -> {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        if (mostrarProximas) {
+                            items(uiState.proximas, key = { it.id }) { cita ->
+                                CitaCard(cita = cita)
+                            }
+                        } else {
+                            items(uiState.pasadas, key = { it.id }) { cita ->
+                                CitaCard(cita = cita)
+                            }
+                        }
                     }
                 }
             }
@@ -303,6 +276,22 @@ private fun CitaCard(
 fun MisCitasScreenPreview() {
     RepairLinkAndroidTheme {
         MisCitasContent(
+            uiState = MisCitasUiState.Success(
+                proximas = listOf(
+                    CitaUi(
+                        id = 1,
+                        dia = "JUE",
+                        numero = "8",
+                        hora = "10:30",
+                        taller = "Talleres Hermanos Ruiz",
+                        motivo = "Revisión",
+                        coche = "Renault Clio 3",
+                        estado = "Pendiente de confirmar",
+                        accion = "Cancelar"
+                    )
+                ),
+                pasadas = emptyList()
+            ),
             onVolver = {},
             onTalleres = {},
             onMisCoches = {},
