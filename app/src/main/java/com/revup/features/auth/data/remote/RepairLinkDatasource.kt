@@ -4,7 +4,7 @@ import com.revup.core.remote.RepairLinkApi
 import com.revup.features.auth.data.User
 import com.revup.features.auth.data.remote.exception.CredentialsNotValidException
 import com.revup.features.auth.data.remote.exception.EmailAlreadyRegisteredException
-import com.revup.features.auth.data.remote.exception.RoleNoAllowedException
+import com.revup.features.auth.data.remote.exception.RoleNotAllowedException
 import com.revup.features.auth.data.remote.exception.UserIsNotLoggedInException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -34,7 +34,7 @@ class RepairLinkDatasource @Inject constructor(
             )
         }
         else if(response.isSuccessful){
-            _user.value = Result.failure(RoleNoAllowedException())
+            _user.value = Result.failure(RoleNotAllowedException())
         }
         else {
             _user.value = Result.failure(CredentialsNotValidException())
