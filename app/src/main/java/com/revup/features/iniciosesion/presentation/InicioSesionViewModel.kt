@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.revup.features.auth.data.User
 import com.revup.features.auth.data.remote.exception.CredentialsNotValidException
+import com.revup.features.auth.data.remote.exception.RoleNotAllowedException
 import com.revup.features.auth.data.repository.AuthRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -33,6 +34,9 @@ class InicioSesionViewModel @Inject constructor(
                 else{
                     if (result.exceptionOrNull()!! is CredentialsNotValidException)
                         _uiState.value = InicioSesionUiState.Error("Correo o contraseña incorrectos")
+                    else if(result.exceptionOrNull()!! is RoleNotAllowedException){
+                        _uiState.value = InicioSesionUiState.Error("Esta app es solo para clientes")
+                    }
                     else
                         _uiState.value = InicioSesionUiState.Initial
                 }
