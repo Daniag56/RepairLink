@@ -21,7 +21,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -35,7 +34,7 @@ import androidx.compose.ui.res.stringResource
 @Composable
 fun ElegirHoraScreen(
     onVolver: () -> Unit,
-    onSolicitarCita: () -> Unit,
+    onSolicitarCita: (Int) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ElegirHoraViewModel = hiltViewModel()
 ) {
@@ -45,16 +44,13 @@ fun ElegirHoraScreen(
     val cocheElegido by viewModel.cocheElegido.collectAsStateWithLifecycle()
     val state by viewModel.state.collectAsStateWithLifecycle()
 
-    LaunchedEffect(state) {
-        if (state is ElegirHoraState.Created) {
-            onSolicitarCita()
+    when (val estado = state) {
+        is ElegirHoraState.Created -> {
+            LaunchedEffect(Unit) {
+                onSolicitarCita(estado.citaId)
+            }
         }
-    }
-
-    val mensajeError = if (state is ElegirHoraState.Error) {
-        (state as ElegirHoraState.Error).mensaje
-    } else {
-        ""
+        else -> {}
     }
 
     ElegirHoraContent(
@@ -67,8 +63,7 @@ fun ElegirHoraScreen(
         coches = coches,
         cocheElegido = cocheElegido,
         comentarioState = viewModel.comentarioTextFieldState,
-        mensajeError = mensajeError,
-        enviando = state is ElegirHoraState.Creating,
+        state = state,
         onElegirHora = { viewModel.onElegirHora(it) },
         onElegirMotivo = { viewModel.onElegirMotivo(it) },
         onElegirCoche = { viewModel.onElegirCoche(it) },
@@ -106,8 +101,7 @@ fun ElegirHoraScreenPreview() {
             coches = emptyList(),
             cocheElegido = null,
             comentarioState = TextFieldState(),
-            mensajeError = "",
-            enviando = false,
+            state = ElegirHoraState.Initial,
             onElegirHora = {},
             onElegirMotivo = {},
             onElegirCoche = {},
@@ -128,8 +122,7 @@ fun ElegirHoraContent(
     coches: List<Coche>,
     cocheElegido: Coche?,
     comentarioState: TextFieldState,
-    mensajeError: String,
-    enviando: Boolean,
+    state: ElegirHoraState,
     onElegirHora: (String) -> Unit,
     onElegirMotivo: (String) -> Unit,
     onElegirCoche: (Coche) -> Unit,
@@ -219,15 +212,16 @@ fun ElegirHoraContent(
             modifier = Modifier.fillMaxWidth()
         )
 
-        if (mensajeError.isNotEmpty()) {
-            Text(text = mensajeError, color = Color.Red, fontSize = 14.sp)
+        when (val estado = state) {
+            is ElegirHoraState.Error -> Text(text = estado.mensaje, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            else -> {}
         }
 
         Spacer(modifier = Modifier.weight(1f))
 
         Button(
             onClick = { onSolicitarCita() },
-            enabled = !enviando && cocheElegido != null,
+            enabled = state != ElegirHoraState.Creating && cocheElegido != null,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(stringResource(R.string.hora_solicitar, horaElegida), fontSize = 16.sp, fontWeight = FontWeight.Bold)

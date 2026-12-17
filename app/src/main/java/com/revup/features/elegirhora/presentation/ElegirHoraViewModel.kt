@@ -115,36 +115,37 @@ class ElegirHoraViewModel @Inject constructor(
         val coche = _cocheElegido.value
         if (coche == null) {
             _state.value = ElegirHoraState.Error("Elige un coche para la cita")
-            return
-        }
+        }else {
 
-        val comentario = comentarioTextFieldState.text.toString()
-        val descripcion = if (comentario.isBlank()) _motivoElegido.value else comentario
+            val comentario = comentarioTextFieldState.text.toString()
+            val descripcion = if (comentario.isBlank()) _motivoElegido.value else comentario
 
-        _state.value = ElegirHoraState.Creating
-        viewModelScope.launch {
-            try {
-                citasRepository.crearCita(
-                    NuevaCitaDto(
-                        tallerId = ruta.tallerId,
-                        cocheId = coche.id,
-                        fecha = ruta.fecha,
-                        hora = _horaElegida.value,
-                        motivo = _motivoElegido.value,
-                        descripcion = descripcion
+            _state.value = ElegirHoraState.Creating
+            viewModelScope.launch {
+                try {
+                    val citaId = citasRepository.crearCita(
+                        NuevaCitaDto(
+                            tallerId = ruta.tallerId,
+                            cocheId = coche.id,
+                            fecha = ruta.fecha,
+                            hora = _horaElegida.value,
+                            motivo = _motivoElegido.value,
+                            descripcion = descripcion
+                        ),
+                        ruta.nombre
                     )
-                )
-                _state.value = ElegirHoraState.Created
-            } catch (e: IOException) {
-                _state.value = ElegirHoraState.Error("No se ha podido solicitar la cita")
+                    _state.value = ElegirHoraState.Created(citaId)
+                } catch (e: IOException) {
+                    _state.value = ElegirHoraState.Error("No se ha podido solicitar la cita")
+                }
             }
         }
     }
 }
 
 sealed interface ElegirHoraState {
-    object Initial : ElegirHoraState
-    object Creating : ElegirHoraState
-    object Created : ElegirHoraState
+    data object Initial : ElegirHoraState
+    data object Creating : ElegirHoraState
+    data class Created(val citaId: Int) : ElegirHoraState
     data class Error(val mensaje: String) : ElegirHoraState
 }
