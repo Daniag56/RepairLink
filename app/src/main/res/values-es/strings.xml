@@ -50,9 +50,15 @@
     <string name="talleres_vacio">No hay talleres disponibles</string>
     <string name="talleres_destacado">⭐ Destacado</string>
     <string name="talleres_ver_calendario">Ver calendario</string>
-    <string name="coches_resumen">3 vehículos · 2 en el taller</string>
+    <string name="coches_resumen">Vehículos: %1$d · En el taller: %2$d</string>
     <string name="coches_anadir">Añadir</string>
-    <string name="coches_aviso">Cita solicitada: Jueves 8 oct, 10:30 en Talleres Hermanos Ruiz</string>
+    <string name="estado_pendiente">Pendiente</string>
+    <string name="estado_en_revision">En revisión</string>
+    <string name="estado_en_reparacion">En reparación</string>
+    <string name="estado_esperando_repuestos">Esperando repuestos</string>
+    <string name="estado_completado">Listo para recoger</string>
+    <string name="estado_cancelado">Cancelada</string>
+    <string name="estado_sin_reparacion">Sin reparaciones</string>
     <string name="coches_vacio">No tienes coches registrados</string>
     <string name="coches_ver_estado">Ver estado</string>
     <string name="citas_proximas">Próximas</string>

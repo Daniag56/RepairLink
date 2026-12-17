@@ -102,8 +102,17 @@ fun MisCochesContent(
                         color = RepairLinkColors.PetrolBlue
                     )
 
+                    val coches = if (uiState is MisCochesUiState.Success) {
+                        uiState.coches
+                    } else {
+                        emptyList()
+                    }
+                    val enTaller = coches.count {
+                        it.estado !in listOf("", "COMPLETADO", "CANCELADO")
+                    }
+
                     Text(
-                        text = stringResource(R.string.coches_resumen),
+                        text = stringResource(R.string.coches_resumen, coches.size, enTaller),
                         fontSize = 12.sp,
                         color = RepairLinkColors.Muted
                     )
@@ -135,34 +144,6 @@ fun MisCochesContent(
                         fontWeight = FontWeight.SemiBold
                     )
                 }
-            }
-
-            // AVISO DE CITA
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(
-                        color = RepairLinkColors.SuccessSoft,
-                        shape = RoundedCornerShape(10.dp)
-                    )
-                    .padding(horizontal = 12.dp, vertical = 11.dp),
-                horizontalArrangement = Arrangement.spacedBy(9.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "✓",
-                    color = RepairLinkColors.Success,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold
-                )
-
-                Text(
-                    text = stringResource(R.string.coches_aviso),
-                    modifier = Modifier.weight(1f),
-                    fontSize = 11.sp,
-                    color = RepairLinkColors.Ink,
-                    lineHeight = 14.sp
-                )
             }
 
             // LISTA DE COCHES Y ESTADOS
@@ -255,25 +236,36 @@ fun TarjetaCoche(
     onVerEstado: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // Colores del estado
+    val textoEstado = stringResource(
+        when (coche.estado) {
+            "PENDIENTE" -> R.string.estado_pendiente
+            "EN_REVISION" -> R.string.estado_en_revision
+            "EN_REPARACION" -> R.string.estado_en_reparacion
+            "ESPERANDO_REPUESTOS" -> R.string.estado_esperando_repuestos
+            "COMPLETADO" -> R.string.estado_completado
+            "CANCELADO" -> R.string.estado_cancelado
+            else -> R.string.estado_sin_reparacion
+        }
+    )
+
     val colorEstado = when (coche.estado) {
-        "En reparación" -> RepairLinkColors.AccentDark
-        "En revisión" -> RepairLinkColors.PetrolBlue
-        "Listo para recoger" -> RepairLinkColors.Success
+        "EN_REPARACION", "ESPERANDO_REPUESTOS" -> RepairLinkColors.AccentDark
+        "EN_REVISION" -> RepairLinkColors.PetrolBlue
+        "COMPLETADO" -> RepairLinkColors.Success
         else -> RepairLinkColors.Muted
     }
 
     val fondoEstado = when (coche.estado) {
-        "En reparación" -> RepairLinkColors.AccentSoft
-        "En revisión" -> RepairLinkColors.TealSoft
-        "Listo para recoger" -> RepairLinkColors.SuccessSoft
+        "EN_REPARACION", "ESPERANDO_REPUESTOS" -> RepairLinkColors.AccentSoft
+        "EN_REVISION" -> RepairLinkColors.TealSoft
+        "COMPLETADO" -> RepairLinkColors.SuccessSoft
         else -> RepairLinkColors.Bg
     }
 
     val colorProgreso = when (coche.estado) {
-        "En reparación" -> RepairLinkColors.OrangePrimary
-        "En revisión" -> RepairLinkColors.Secondary
-        "Listo para recoger" -> RepairLinkColors.Success
+        "EN_REPARACION", "ESPERANDO_REPUESTOS" -> RepairLinkColors.OrangePrimary
+        "EN_REVISION" -> RepairLinkColors.Secondary
+        "COMPLETADO" -> RepairLinkColors.Success
         else -> RepairLinkColors.PetrolBlue
     }
 
@@ -341,7 +333,7 @@ fun TarjetaCoche(
                     )
 
                     Text(
-                        text = coche.estado,
+                        text = textoEstado,
                         modifier = Modifier
                             .background(
                                 color = fondoEstado,
@@ -373,66 +365,68 @@ fun TarjetaCoche(
                     color = RepairLinkColors.Ink
                 )
 
-                // TALLER
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp)
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_wrench),
-                        contentDescription = null,
-                        tint = RepairLinkColors.Muted,
-                        modifier = Modifier.size(12.dp)
-                    )
+                if (coche.estado.isNotEmpty()) {
+                    // TALLER
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_wrench),
+                            contentDescription = null,
+                            tint = RepairLinkColors.Muted,
+                            modifier = Modifier.size(12.dp)
+                        )
 
-                    Text(
-                        text = coche.taller,
-                        fontSize = 10.sp,
-                        color = RepairLinkColors.Muted
-                    )
-                }
+                        Text(
+                            text = coche.taller,
+                            fontSize = 10.sp,
+                            color = RepairLinkColors.Muted
+                        )
+                    }
 
-                // DESCRIPCIÓN DEL TRABAJO Y PROGRESO NUMÉRICO
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = coche.paso,
-                        modifier = Modifier.weight(1f),
-                        fontSize = 11.sp,
-                        color = RepairLinkColors.Ink
-                    )
+                    // DESCRIPCIÓN DEL TRABAJO Y PROGRESO NUMÉRICO
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = coche.paso,
+                            modifier = Modifier.weight(1f),
+                            fontSize = 11.sp,
+                            color = RepairLinkColors.Ink
+                        )
 
-                    Spacer(modifier = Modifier.width(5.dp))
+                        Spacer(modifier = Modifier.width(5.dp))
 
-                    Text(
-                        text = "${coche.pasoActual}/${coche.pasosTotales}",
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = RepairLinkColors.Ink
-                    )
-                }
+                        Text(
+                            text = "${coche.pasoActual}/${coche.pasosTotales}",
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = RepairLinkColors.Ink
+                        )
+                    }
 
-                // BARRA DE PROGRESO
-                Canvas(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(4.dp)
-                ) {
-                    drawRoundRect(
-                        color = RepairLinkColors.Line,
-                        cornerRadius = CornerRadius(size.height / 2)
-                    )
+                    // BARRA DE PROGRESO
+                    Canvas(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(4.dp)
+                    ) {
+                        drawRoundRect(
+                            color = RepairLinkColors.Line,
+                            cornerRadius = CornerRadius(size.height / 2)
+                        )
 
-                    drawRoundRect(
-                        color = colorProgreso,
-                        size = size.copy(
-                            width = size.width * progreso
-                        ),
-                        cornerRadius = CornerRadius(size.height / 2)
-                    )
+                        drawRoundRect(
+                            color = colorProgreso,
+                            size = size.copy(
+                                width = size.width * progreso
+                            ),
+                            cornerRadius = CornerRadius(size.height / 2)
+                        )
+                    }
                 }
             }
         }
@@ -453,30 +447,30 @@ fun MisCochesScreenPreview() {
                         nombre = "Renault Clio 3",
                         matricula = "4821 KLM",
                         taller = "Talleres Hermanos Ruiz",
-                        estado = "En reparación",
+                        estado = "EN_REPARACION",
                         paso = "Cambio de pastillas y discos",
-                        pasoActual = 5,
-                        pasosTotales = 6
+                        pasoActual = 3,
+                        pasosTotales = 4
                     ),
                     CocheUi(
                         id = 2,
                         nombre = "SEAT León",
                         matricula = "7730 HPT",
                         taller = "AutoService Costa",
-                        estado = "En revisión",
+                        estado = "EN_REVISION",
                         paso = "Diagnóstico en curso",
                         pasoActual = 2,
-                        pasosTotales = 6
+                        pasosTotales = 4
                     ),
                     CocheUi(
                         id = 3,
                         nombre = "Peugeot 208",
                         matricula = "1596 MXC",
                         taller = "Neumáticos y Frenos Delta",
-                        estado = "Listo para recoger",
+                        estado = "COMPLETADO",
                         paso = "Ya puedes pasar a recogerlo",
-                        pasoActual = 6,
-                        pasosTotales = 6
+                        pasoActual = 4,
+                        pasosTotales = 4
                     )
                 )
             ),

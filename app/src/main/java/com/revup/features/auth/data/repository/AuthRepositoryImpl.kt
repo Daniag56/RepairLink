@@ -3,13 +3,15 @@ package com.revup.features.auth.data.repository
 import com.revup.features.auth.data.User
 import com.revup.features.auth.data.local.UserPreferencesDatasource
 import com.revup.features.auth.data.remote.AuthDatasource
+import com.revup.features.miscoches.data.local.CocheDao
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
     private val remote: AuthDatasource,
-    private val local: UserPreferencesDatasource
+    private val local: UserPreferencesDatasource,
+    private val cocheDao: CocheDao
 ): AuthRepository {
 
     override val user: Flow<Result<User>> = remote.user
@@ -28,6 +30,7 @@ class AuthRepositoryImpl @Inject constructor(
     override suspend fun logout(){
         remote.logout()
         local.clearSession()
+        cocheDao.deleteAll()
     }
 
     private suspend fun saveSessionIfLoggedIn(){
