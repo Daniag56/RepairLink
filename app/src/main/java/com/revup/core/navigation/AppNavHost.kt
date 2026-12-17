@@ -208,13 +208,15 @@ fun AppNavHost(
                 onVolver = {
                     navController.popBackStack()
                 },
-                onSolicitarCita = {
-                    navController.navigate(Routes.CitaSolicitada.route)
+                onSolicitarCita = { citaId ->
+                    navController.navigate(Routes.CitaSolicitada(citaId)){
+                        popUpTo(Routes.Talleres.route)
+                    }
                 }
             )
         }
 
-        composable(Routes.CitaSolicitada.route) {
+        composable<Routes.CitaSolicitada> {
             CitaSolicitadaScreen(
                 onVerMisCitas = {
                     navController.navigate(Routes.MisCitas.route)

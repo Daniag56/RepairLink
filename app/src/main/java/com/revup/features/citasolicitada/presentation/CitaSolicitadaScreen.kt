@@ -13,6 +13,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -23,6 +24,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.revup.R
 
 @Composable
@@ -32,12 +34,18 @@ fun CitaSolicitadaScreen(
     modifier: Modifier = Modifier,
     viewModel: CitaSolicitadaViewModel = hiltViewModel()
 ) {
+    val taller by viewModel.taller.collectAsStateWithLifecycle()
+    val dia by viewModel.dia.collectAsStateWithLifecycle()
+    val hora by viewModel.hora.collectAsStateWithLifecycle()
+    val vehiculo by viewModel.vehiculo.collectAsStateWithLifecycle()
+    val motivo by viewModel.motivo.collectAsStateWithLifecycle()
+
     CitaSolicitadaContent(
-        taller = viewModel.taller,
-        dia = viewModel.dia,
-        hora = viewModel.hora,
-        vehiculo = viewModel.vehiculo,
-        motivo = viewModel.motivo,
+        taller = taller,
+        dia = dia,
+        hora = hora,
+        vehiculo = vehiculo,
+        motivo = motivo,
         onVerMisCitas = onVerMisCitas,
         onVolverInicio = onVolverInicio,
         modifier = modifier
