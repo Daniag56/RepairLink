@@ -4,6 +4,7 @@ import com.revup.features.miscitas.data.Cita
 import com.revup.features.miscitas.data.local.CitaDao
 import com.revup.features.miscitas.data.local.toModel
 import com.revup.features.miscitas.data.remote.CitasRemoteDataSource
+import com.revup.features.miscitas.data.remote.NuevaCitaDto
 import javax.inject.Inject
 
 class CitasRepositoryImpl @Inject constructor(
@@ -15,12 +16,7 @@ class CitasRepositoryImpl @Inject constructor(
         return citaDao.getAll().map { it.toModel() }
     }
 
-    override suspend fun createCita(
-        tallerId: Int,
-        cocheId: Int,
-        fecha: String,
-        hora: String,
-        motivo: String,
-        descripcion: String
-    ): Boolean = _remoteDataSource.createCita(tallerId,cocheId, fecha, hora, motivo,descripcion)
+    override suspend fun crearCita(cita: NuevaCitaDto){
+        _remoteDataSource.crearCita(cita)
+    }
 }

@@ -6,6 +6,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.revup.features.auth.presentation.LoginScreen
 import com.revup.features.citasolicitada.presentation.CitaSolicitadaScreen
 import com.revup.features.chattaller.presentation.ChatTallerScreen
@@ -178,7 +179,8 @@ fun AppNavHost(
             )
         }
 
-        composable(Routes.FichaTaller.route) {
+        composable<Routes.FichaTaller> { backStackEntry ->
+            val ruta = backStackEntry.toRoute<Routes.FichaTaller>()
             FichaTallerScreen(
                 onVolver = {
                     navController.popBackStack()
@@ -189,7 +191,8 @@ fun AppNavHost(
             )
         }
 
-        composable(Routes.ElegirDia.route) {
+        composable<Routes.ElegirDia> { backStackEntry ->
+            val ruta = backStackEntry.toRoute<Routes.ElegirDia>()
             ElegirDiaScreen(
                 onVolver = {
                     navController.popBackStack()
@@ -200,7 +203,7 @@ fun AppNavHost(
             )
         }
 
-        composable(Routes.ElegirHora.route) {
+        composable<Routes.ElegirHora> {
             ElegirHoraScreen(
                 onVolver = {
                     navController.popBackStack()

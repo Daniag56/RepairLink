@@ -1,4 +1,4 @@
-package com.revup.features.auth.data.remote
+package com.revup.features.miscitas.data.remote
 
 import retrofit2.Response
 import retrofit2.http.Body
@@ -6,10 +6,10 @@ import retrofit2.http.POST
 
 interface RepairLinkCitasApi {
     @POST("api/citas")
-    suspend fun createCita(@Body citaBody: RepairLinkCitaBody): Response<CitaResult>
+    suspend fun crearCita(@Body citaBody: NuevaCitaDto): Response<CitaDto>
 }
 
-data class RepairLinkCitaBody(
+data class NuevaCitaDto(
     val tallerId: Int,
     val cocheId: Int,
     val fecha: String,
@@ -18,7 +18,7 @@ data class RepairLinkCitaBody(
     val descripcion: String,
 )
 
-data class CitaResult(
+data class CitaDto(
     val tallerId: Int,
     val cocheId: Int,
     val fecha: String,

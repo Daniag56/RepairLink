@@ -3,6 +3,7 @@ package com.revup.features.talleres.presentation
 import com.revup.features.talleres.data.Taller
 
 data class TallerUi(
+    val id: Int,
     val nombre: String,
     val destacado: Boolean,
     val valoracion: Double,
@@ -14,6 +15,7 @@ data class TallerUi(
 )
 
 fun Taller.toUi(): TallerUi = TallerUi(
+    id = this.id,
     nombre = this.nombre,
     destacado = false,
     valoracion = this.puntos,
