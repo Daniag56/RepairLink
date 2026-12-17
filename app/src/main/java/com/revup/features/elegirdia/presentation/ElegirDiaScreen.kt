@@ -1,5 +1,6 @@
 package com.revup.features.elegirdia.presentation
 
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.Icon
 import androidx.compose.ui.res.painterResource
 import com.revup.R
@@ -13,7 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -22,20 +25,33 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
 import androidx.compose.ui.res.stringResource
 
 @Composable
 fun ElegirDiaScreen(
     onVolver: () -> Unit,
-    onVerHoras: () -> Unit,
+    onVerHoras: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ElegirDiaViewModel = hiltViewModel()
 ) {
+    val semanas by viewModel.semanas.collectAsStateWithLifecycle()
+    val textoMes by viewModel.textoMes.collectAsStateWithLifecycle()
+    val textoDia by viewModel.textoDia.collectAsStateWithLifecycle()
+    val diaElegido by viewModel.diaElegido.collectAsStateWithLifecycle()
+
     ElegirDiaContent(
-        semanas = viewModel.semanas,
+        nombre = viewModel.nombre,
+        semanas = semanas,
+        textoMes = textoMes,
+        textoDia = textoDia,
+        hayDiaElegido = diaElegido != null,
+        onElegirDia = { numero -> viewModel.onElegirDia(numero) },
+        onMesAnterior = { viewModel.onMesAnterior() },
+        onMesSiguiente = { viewModel.onMesSiguiente() },
         onVolver = onVolver,
-        onVerHoras = onVerHoras,
+        onVerHoras = { onVerHoras(diaElegido.toString()) },
         modifier = modifier
     )
 }
@@ -45,6 +61,7 @@ fun ElegirDiaScreen(
 fun ElegirDiaScreenPreview() {
     RepairLinkAndroidTheme {
         ElegirDiaContent(
+            nombre = "Talleres Hermanos Ruiz",
             semanas = listOf(
                 listOf(
                     DiaUi(0, "Vacío"),
@@ -58,13 +75,19 @@ fun ElegirDiaScreenPreview() {
                 listOf(
                     DiaUi(5, "No disponible"),
                     DiaUi(6, "Hoy"),
-                    DiaUi(7, "Completo"),
+                    DiaUi(7, "Libre"),
                     DiaUi(8, "Seleccionado"),
-                    DiaUi(9, "Pocas horas"),
+                    DiaUi(9, "Libre"),
                     DiaUi(10, "Libre"),
                     DiaUi(11, "No disponible")
                 )
             ),
+            textoMes = "Octubre 2026",
+            textoDia = "Día 8 de Octubre",
+            hayDiaElegido = true,
+            onElegirDia = {},
+            onMesAnterior = {},
+            onMesSiguiente = {},
             onVolver = {},
             onVerHoras = {}
         )
@@ -73,7 +96,14 @@ fun ElegirDiaScreenPreview() {
 
 @Composable
 fun ElegirDiaContent(
+    nombre: String,
     semanas: List<List<DiaUi>>,
+    textoMes: String,
+    textoDia: String,
+    hayDiaElegido: Boolean,
+    onElegirDia: (Int) -> Unit,
+    onMesAnterior: () -> Unit,
+    onMesSiguiente: () -> Unit,
     onVolver: () -> Unit,
     onVerHoras: () -> Unit,
     modifier: Modifier = Modifier
@@ -91,7 +121,7 @@ fun ElegirDiaContent(
             Button(onClick = { onVolver() }) {
                 Icon(painter = painterResource(R.drawable.ic_left), contentDescription = null)
             }
-            Text(text = "Talleres Hermanos Ruiz", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Text(text = nombre, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         }
 
         Card(modifier = Modifier.fillMaxWidth()) {
@@ -112,7 +142,15 @@ fun ElegirDiaContent(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(stringResource(R.string.dia_elige), fontSize = 17.sp, fontWeight = FontWeight.Bold)
-            Text(stringResource(R.string.dia_mes), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = { onMesAnterior() }) {
+                    Text(text = "‹", fontSize = 18.sp)
+                }
+                Text(text = textoMes, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                TextButton(onClick = { onMesSiguiente() }) {
+                    Text(text = "›", fontSize = 18.sp)
+                }
+            }
         }
 
         Card(modifier = Modifier.fillMaxWidth()) {
@@ -135,7 +173,11 @@ fun ElegirDiaContent(
                 semanas.forEach { semana ->
                     Row {
                         semana.forEach { dia ->
-                            CasillaDia(dia = dia, modifier = Modifier.weight(1f))
+                            CasillaDia(
+                                dia = dia,
+                                onElegirDia = onElegirDia,
+                                modifier = Modifier.weight(1f)
+                            )
                         }
                     }
                 }
@@ -151,11 +193,11 @@ fun ElegirDiaContent(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column {
-                Text(stringResource(R.string.comun_jueves), fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                Text(stringResource(R.string.dia_horas_libres), fontSize = 13.sp)
-            }
-            Button(onClick = { onVerHoras() }) {
+            Text(text = textoDia, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Button(
+                onClick = { onVerHoras() },
+                enabled = hayDiaElegido
+            ) {
                 Text(stringResource(R.string.dia_ver_horas), fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
         }
@@ -165,6 +207,7 @@ fun ElegirDiaContent(
 @Composable
 fun CasillaDia(
     dia: DiaUi,
+    onElegirDia: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val texto = when (dia.estado) {
@@ -175,11 +218,15 @@ fun CasillaDia(
         else -> dia.numero.toString()
     }
 
+    val sePuedeElegir = dia.estado == "Libre" || dia.estado == "Hoy" || dia.estado == "Seleccionado"
+
     Text(
         text = texto,
         fontSize = 14.sp,
         fontWeight = if (dia.estado == "Seleccionado" || dia.estado == "Hoy") FontWeight.Bold else FontWeight.Normal,
         textAlign = TextAlign.Center,
-        modifier = modifier.padding(vertical = 8.dp)
+        modifier = modifier
+            .clickable(enabled = sePuedeElegir) { onElegirDia(dia.numero) }
+            .padding(vertical = 8.dp)
     )
 }

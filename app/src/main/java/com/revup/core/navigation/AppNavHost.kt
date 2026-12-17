@@ -106,8 +106,8 @@ fun AppNavHost(
 
         composable(Routes.Talleres.route) {
             TalleresScreen(
-                onVerTaller = {
-                    navController.navigate(Routes.FichaTaller.route)
+                onVerTaller = { tallerId, nombre ->
+                    navController.navigate(Routes.FichaTaller(tallerId,nombre))
                 },
                 onTalleres = {},
                 onMisCoches = {
@@ -186,7 +186,7 @@ fun AppNavHost(
                     navController.popBackStack()
                 },
                 onReservarCita = {
-                    navController.navigate(Routes.ElegirDia.route)
+                    navController.navigate(Routes.ElegirDia(ruta.tallerId, ruta.nombre))
                 }
             )
         }
@@ -197,8 +197,8 @@ fun AppNavHost(
                 onVolver = {
                     navController.popBackStack()
                 },
-                onVerHoras = {
-                    navController.navigate(Routes.ElegirHora.route)
+                onVerHoras = { fecha ->
+                    navController.navigate(Routes.ElegirHora(ruta.tallerId, ruta.nombre, fecha))
                 }
             )
         }

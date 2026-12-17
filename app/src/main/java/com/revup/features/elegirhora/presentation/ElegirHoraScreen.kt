@@ -11,16 +11,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -28,6 +29,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
+import com.revup.features.miscoches.data.Coche
 import androidx.compose.ui.res.stringResource
 
 @Composable
@@ -39,17 +41,39 @@ fun ElegirHoraScreen(
 ) {
     val horaElegida by viewModel.horaElegida.collectAsStateWithLifecycle()
     val motivoElegido by viewModel.motivoElegido.collectAsStateWithLifecycle()
+    val coches by viewModel.coches.collectAsStateWithLifecycle()
+    val cocheElegido by viewModel.cocheElegido.collectAsStateWithLifecycle()
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
+    LaunchedEffect(state) {
+        if (state is ElegirHoraState.Created) {
+            onSolicitarCita()
+        }
+    }
+
+    val mensajeError = if (state is ElegirHoraState.Error) {
+        (state as ElegirHoraState.Error).mensaje
+    } else {
+        ""
+    }
 
     ElegirHoraContent(
+        nombre = viewModel.nombre,
+        textoFecha = viewModel.textoFecha,
         filasHoras = viewModel.filasHoras,
         filasMotivos = viewModel.filasMotivos,
         horaElegida = horaElegida,
         motivoElegido = motivoElegido,
+        coches = coches,
+        cocheElegido = cocheElegido,
         comentarioState = viewModel.comentarioTextFieldState,
+        mensajeError = mensajeError,
+        enviando = state is ElegirHoraState.Creating,
         onElegirHora = { viewModel.onElegirHora(it) },
         onElegirMotivo = { viewModel.onElegirMotivo(it) },
+        onElegirCoche = { viewModel.onElegirCoche(it) },
         onVolver = onVolver,
-        onSolicitarCita = onSolicitarCita,
+        onSolicitarCita = { viewModel.onSolicitarCita() },
         modifier = modifier
     )
 }
@@ -59,6 +83,8 @@ fun ElegirHoraScreen(
 fun ElegirHoraScreenPreview() {
     RepairLinkAndroidTheme {
         ElegirHoraContent(
+            nombre = "Talleres Hermanos Ruiz",
+            textoFecha = "18 de Diciembre",
             filasHoras = listOf(
                 listOf(
                     HoraUi("09:00", true),
@@ -77,9 +103,14 @@ fun ElegirHoraScreenPreview() {
             ),
             horaElegida = "10:30",
             motivoElegido = "Revisión",
+            coches = emptyList(),
+            cocheElegido = null,
             comentarioState = TextFieldState(),
+            mensajeError = "",
+            enviando = false,
             onElegirHora = {},
             onElegirMotivo = {},
+            onElegirCoche = {},
             onVolver = {},
             onSolicitarCita = {}
         )
@@ -88,13 +119,20 @@ fun ElegirHoraScreenPreview() {
 
 @Composable
 fun ElegirHoraContent(
+    nombre: String,
+    textoFecha: String,
     filasHoras: List<List<HoraUi>>,
     filasMotivos: List<List<String>>,
     horaElegida: String,
     motivoElegido: String,
+    coches: List<Coche>,
+    cocheElegido: Coche?,
     comentarioState: TextFieldState,
+    mensajeError: String,
+    enviando: Boolean,
     onElegirHora: (String) -> Unit,
     onElegirMotivo: (String) -> Unit,
+    onElegirCoche: (Coche) -> Unit,
     onVolver: () -> Unit,
     onSolicitarCita: () -> Unit,
     modifier: Modifier = Modifier
@@ -114,8 +152,8 @@ fun ElegirHoraContent(
                 Icon(painter = painterResource(R.drawable.ic_left), contentDescription = null)
             }
             Column(modifier = Modifier.weight(1f)) {
-                Text(stringResource(R.string.comun_jueves), fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                Text(text = "Talleres Hermanos Ruiz", fontSize = 12.sp)
+                Text(text = textoFecha, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Text(text = nombre, fontSize = 12.sp)
             }
             Text(stringResource(R.string.hora_libres), fontSize = 12.sp, fontWeight = FontWeight.Bold)
         }
@@ -154,12 +192,23 @@ fun ElegirHoraContent(
         }
 
         Text(stringResource(R.string.comun_vehiculo), fontSize = 13.sp, fontWeight = FontWeight.Bold)
-        Card(modifier = Modifier.fillMaxWidth()) {
-            Text(
-                text = "Renault Clio 3 · 4821 KLM   ⌄",
-                fontSize = 16.sp,
-                modifier = Modifier.padding(16.dp)
-            )
+        if (coches.isEmpty()) {
+            Text(text = "No tienes coches registrados", fontSize = 14.sp)
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                coches.forEach { coche ->
+                    val texto = "${coche.marca} ${coche.modelo} · ${coche.matricula}"
+                    if (coche.id == cocheElegido?.id) {
+                        Button(onClick = { onElegirCoche(coche) }, modifier = Modifier.fillMaxWidth()) {
+                            Text(text = texto)
+                        }
+                    } else {
+                        OutlinedButton(onClick = { onElegirCoche(coche) }, modifier = Modifier.fillMaxWidth()) {
+                            Text(text = texto)
+                        }
+                    }
+                }
+            }
         }
 
         Text(stringResource(R.string.hora_comentario), fontSize = 13.sp, fontWeight = FontWeight.Bold)
@@ -170,10 +219,15 @@ fun ElegirHoraContent(
             modifier = Modifier.fillMaxWidth()
         )
 
+        if (mensajeError.isNotEmpty()) {
+            Text(text = mensajeError, color = Color.Red, fontSize = 14.sp)
+        }
+
         Spacer(modifier = Modifier.weight(1f))
 
         Button(
             onClick = { onSolicitarCita() },
+            enabled = !enviando && cocheElegido != null,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(stringResource(R.string.hora_solicitar, horaElegida), fontSize = 16.sp, fontWeight = FontWeight.Bold)

@@ -1,6 +1,6 @@
 package com.revup.core.navigation
 
-import android.adservices.adid.AdId
+
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -25,7 +25,7 @@ sealed class Routes(val route: String) {
     class ElegirDia(val tallerId: Int, val nombre: String) : Routes("elegir_dia[$tallerId]")
 
     @Serializable
-    class ElegirHora(val tallerId: Int, val nombre: String) : Routes("elegir_hora[$tallerId]")
+    class ElegirHora(val tallerId: Int, val nombre: String,val fecha: String) : Routes("elegir_hora[$tallerId]")
 
     @Serializable
     object CitaSolicitada : Routes("cita_solicitada")
