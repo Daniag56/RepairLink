@@ -50,9 +50,15 @@
     <string name="talleres_vacio">No garages available</string>
     <string name="talleres_destacado">⭐ Featured</string>
     <string name="talleres_ver_calendario">View calendar</string>
-    <string name="coches_resumen">3 vehicles · 2 at the garage</string>
+    <string name="coches_resumen">Vehicles: %1$d · At the garage: %2$d</string>
     <string name="coches_anadir">Add</string>
-    <string name="coches_aviso">Appointment requested: Thursday 8 Oct, 10:30 at Talleres Hermanos Ruiz</string>
+    <string name="estado_pendiente">Pending</string>
+    <string name="estado_en_revision">Being checked</string>
+    <string name="estado_en_reparacion">Being repaired</string>
+    <string name="estado_esperando_repuestos">Waiting for parts</string>
+    <string name="estado_completado">Ready for pick-up</string>
+    <string name="estado_cancelado">Cancelled</string>
+    <string name="estado_sin_reparacion">No repairs</string>
     <string name="coches_vacio">You have no registered cars</string>
     <string name="coches_ver_estado">View status</string>
     <string name="citas_proximas">Upcoming</string>

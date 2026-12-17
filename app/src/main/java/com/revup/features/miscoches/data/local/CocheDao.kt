@@ -5,6 +5,7 @@ import androidx.room3.Delete
 import androidx.room3.Insert
 import androidx.room3.Query
 import androidx.room3.Update
+import androidx.room3.Upsert
 
 @Dao
 interface CocheDao {
@@ -16,6 +17,15 @@ interface CocheDao {
 
     @Update
     suspend fun update(coche: CocheEntity)
+
+    @Upsert
+    suspend fun upsert(coches: List<CocheEntity>)
+
+    @Query("DELETE FROM coche WHERE id NOT IN (:ids)")
+    suspend fun deleteOthers(ids: List<Int>)
+
+    @Query("DELETE FROM coche")
+    suspend fun deleteAll()
 
     @Delete
     suspend fun delete(coche: CocheEntity)
