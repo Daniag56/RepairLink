@@ -28,7 +28,7 @@ sealed class Routes(val route: String) {
     class ElegirHora(val tallerId: Int, val nombre: String,val fecha: String) : Routes("elegir_hora[$tallerId]")
 
     @Serializable
-    object CitaSolicitada : Routes("cita_solicitada")
+    class CitaSolicitada(val citaId: Int) : Routes("cita_solicitada[$citaId]")
 
     @Serializable
     object Seguimiento : Routes("seguimiento")
