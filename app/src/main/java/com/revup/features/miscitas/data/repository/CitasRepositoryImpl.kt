@@ -1,6 +1,5 @@
 package com.revup.features.miscitas.data.repository
 
-import com.revup.core.data.local.DatosDeEjemplo
 import com.revup.features.miscitas.data.Cita
 import com.revup.features.miscitas.data.local.CitaDao
 import com.revup.features.miscitas.data.local.toModel

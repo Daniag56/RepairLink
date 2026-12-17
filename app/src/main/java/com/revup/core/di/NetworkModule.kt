@@ -12,6 +12,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.create
 import javax.inject.Singleton
 import com.revup.BuildConfig
+import java.util.concurrent.TimeUnit
 @Module
 @InstallIn(SingletonComponent::class)
 class NetworkModule {
@@ -21,6 +22,8 @@ class NetworkModule {
     fun provideOkHttpClient(authInterceptor: AuthInterceptor): OkHttpClient{
         return OkHttpClient.Builder()
             .addInterceptor(authInterceptor)
+            .connectTimeout(60, TimeUnit.SECONDS)
+            .readTimeout(60, TimeUnit.SECONDS)
             .build()
     }
     @Provides
