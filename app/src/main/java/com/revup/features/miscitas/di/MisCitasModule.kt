@@ -1,5 +1,6 @@
 package com.revup.features.miscitas.di
 
+import com.revup.features.miscitas.data.remote.CitasRemoteDataSource
 import com.revup.features.miscitas.data.repository.CitasRepository
 import com.revup.features.miscitas.data.repository.CitasRepositoryImpl
 import dagger.Binds
@@ -15,4 +16,8 @@ interface MisCitasModule {
     @Binds
     @Singleton
     fun bindsCitasRepository(r: CitasRepositoryImpl): CitasRepository
+
+    @Binds
+    @Singleton
+    fun bindsCitasRemoteDataSource(ds: CitasRepositoryImpl): CitasRemoteDataSource
 }
