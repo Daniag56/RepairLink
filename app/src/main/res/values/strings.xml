@@ -39,16 +39,16 @@
     <string name="home_reparaciones">My repairs</string>
     <string name="rep_anadir">+ Add</string>
     <string name="rep_resumen">1 vehicle · 0 at the garage</string>
-    <string name="rep_aviso">✓ Appointment requested: Thursday 8 Oct, 10:30 at Talleres Hermanos Ruíz</string>
+    <string name="rep_aviso">Appointment requested: Thursday 8 Oct, 10:30 at Talleres Hermanos Ruíz</string>
     <string name="talleres_titulo">Garages near you</string>
     <string name="talleres_usar_ubicacion">Use my current location</string>
     <string name="talleres_ubicacion_activada">Location enabled</string>
-    <string name="talleres_buscar">🔍 Search garage or service</string>
+    <string name="talleres_buscar">Search garage or service</string>
     <string name="talleres_todos">All</string>
     <string name="talleres_mecanica">Mechanics</string>
     <string name="talleres_neumaticos">Tyres</string>
     <string name="talleres_vacio">No garages available</string>
-    <string name="talleres_destacado">⭐ Featured</string>
+    <string name="talleres_destacado">Featured</string>
     <string name="talleres_ver_calendario">View calendar</string>
     <string name="coches_resumen">Vehicles: %1$d · At the garage: %2$d</string>
     <string name="coches_anadir">Add</string>
@@ -75,7 +75,7 @@
     <string name="chat_hoy">Today</string>
     <string name="chat_mensaje_1">We have finished the inspection. The front discs are worn out; we recommend replacing them together with the pads.</string>
     <string name="chat_presupuesto">Quote</string>
-    <string name="chat_aceptado">✓ Accepted</string>
+    <string name="chat_aceptado">Accepted</string>
     <string name="chat_mensaje_2">OK, go ahead with the replacement. When would it be ready?</string>
     <string name="chat_mensaje_3">It will be ready today at 18:00.</string>
     <string name="chat_mensaje_4">Perfect, thanks.</string>
@@ -91,7 +91,7 @@
     <string name="cita_volver_inicio">Back to home</string>
     <string name="dia_direccion">C/ Ejemplo 12 · Multi-brand garage</string>
     <string name="dia_elige">Choose a day</string>
-    <string name="dia_mes">"‹  October 2026  ›"</string>
+    <string name="dia_mes">October 2026</string>
     <string name="dia_lunes">M</string>
     <string name="dia_martes">T</string>
     <string name="dia_miercoles">W</string>
@@ -99,7 +99,9 @@
     <string name="dia_viernes">F</string>
     <string name="dia_sabado">S</string>
     <string name="dia_domingo">S</string>
-    <string name="dia_leyenda">"• = few slots   ✕ = full"</string>
+    <string name="dia_libre">Free</string>
+    <string name="dia_pocas_horas">Few slots</string>
+    <string name="dia_completo">Full</string>
     <string name="dia_horas_libres">6 free slots</string>
     <string name="dia_ver_horas">View times</string>
     <string name="hora_libres">6 free</string>
@@ -108,7 +110,7 @@
     <string name="hora_comentario">Comment for the garage (optional)</string>
     <string name="hora_comentario_ejemplo">E.g. the brakes squeal when stopping</string>
     <string name="hora_solicitar">Request appointment · %1$s</string>
-    <string name="ficha_valoracion">⭐ 4.9 (312 reviews) · 0.8 km · C/ Ejemplo 12</string>
+    <string name="ficha_valoracion">4.9 (312 reviews) · 0.8 km · C/ Ejemplo 12</string>
     <string name="ficha_cambio_aceite">Oil change</string>
     <string name="ficha_oferta">Oil and filter · until 30 Nov</string>
     <string name="ficha_horario">Opening hours</string>

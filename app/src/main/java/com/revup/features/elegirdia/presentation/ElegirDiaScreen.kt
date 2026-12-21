@@ -1,6 +1,14 @@
 package com.revup.features.elegirdia.presentation
 
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.CardDefaults
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.size
+import com.revup.core.ui.theme.RepairLinkColors
 import androidx.compose.material3.Icon
 import androidx.compose.ui.res.painterResource
 import com.revup.R
@@ -125,14 +133,41 @@ fun ElegirDiaContent(
         }
 
         Card(modifier = Modifier.fillMaxWidth()) {
-            Column(
+            Row(
                 modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(stringResource(R.string.comun_abierto), fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                Text(text = "⭐ 4,9 (312) · 0,8 km", fontSize = 13.sp)
-                Text(stringResource(R.string.dia_direccion), fontSize = 13.sp)
-                Text(stringResource(R.string.comun_servicios), fontSize = 12.sp)
+                Card(
+                    shape = CircleShape,
+                    colors = CardDefaults.cardColors(
+                        containerColor = RepairLinkColors.PetrolBlue
+                    )
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_wrench),
+                        contentDescription = null,
+                        tint = RepairLinkColors.White,
+                        modifier = Modifier.padding(14.dp).size(24.dp)
+                    )
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(stringResource(R.string.comun_abierto), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_star),
+                            contentDescription = null,
+                            tint = RepairLinkColors.Ink,
+                            modifier = Modifier.size(13.dp)
+                        )
+                        Text(text = "4,9 (312) · 0,8 km", fontSize = 13.sp)
+                    }
+                    Text(stringResource(R.string.dia_direccion), fontSize = 13.sp)
+                    Text(stringResource(R.string.comun_servicios), fontSize = 12.sp)
+                }
             }
         }
 
@@ -144,11 +179,19 @@ fun ElegirDiaContent(
             Text(stringResource(R.string.dia_elige), fontSize = 17.sp, fontWeight = FontWeight.Bold)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = { onMesAnterior() }) {
-                    Text(text = "‹", fontSize = 18.sp)
+                    Icon(
+                        painter = painterResource(R.drawable.ic_left),
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp)
+                    )
                 }
                 Text(text = textoMes, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                 TextButton(onClick = { onMesSiguiente() }) {
-                    Text(text = "›", fontSize = 18.sp)
+                    Icon(
+                        painter = painterResource(R.drawable.ic_right),
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp)
+                    )
                 }
             }
         }
@@ -184,7 +227,14 @@ fun ElegirDiaContent(
             }
         }
 
-        Text(stringResource(R.string.dia_leyenda), fontSize = 12.sp)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceEvenly
+        ) {
+            LeyendaDia(color = RepairLinkColors.TealSoft, texto = stringResource(R.string.dia_libre))
+            LeyendaDia(color = RepairLinkColors.AccentSoft, texto = stringResource(R.string.dia_pocas_horas))
+            LeyendaDia(color = RepairLinkColors.Line, texto = stringResource(R.string.dia_completo))
+        }
 
         Spacer(modifier = Modifier.weight(1f))
 
@@ -210,23 +260,53 @@ fun CasillaDia(
     onElegirDia: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val texto = when (dia.estado) {
-        "Vacío" -> ""
-        "Pocas horas" -> "${dia.numero}•"
-        "Completo" -> "${dia.numero}✕"
-        "Seleccionado" -> "[${dia.numero}]"
-        else -> dia.numero.toString()
+    val fondo = when (dia.estado) {
+        "Libre", "Hoy" -> RepairLinkColors.TealSoft
+        "Pocas horas" -> RepairLinkColors.AccentSoft
+        "Completo" -> RepairLinkColors.Line
+        "Seleccionado" -> RepairLinkColors.PetrolBlue
+        else -> Color.Transparent
+    }
+    val colorTexto = when (dia.estado) {
+        "Pocas horas" -> RepairLinkColors.AccentDark
+        "Seleccionado" -> RepairLinkColors.White
+        "Completo", "No disponible" -> RepairLinkColors.Muted
+        else -> RepairLinkColors.Ink
     }
 
     val sePuedeElegir = dia.estado == "Libre" || dia.estado == "Hoy" || dia.estado == "Seleccionado"
 
     Text(
-        text = texto,
+        text = if (dia.estado == "Vacío") "" else dia.numero.toString(),
         fontSize = 14.sp,
+        color = colorTexto,
+        textDecoration = if (dia.estado == "Completo") TextDecoration.LineThrough else TextDecoration.None,
         fontWeight = if (dia.estado == "Seleccionado" || dia.estado == "Hoy") FontWeight.Bold else FontWeight.Normal,
         textAlign = TextAlign.Center,
         modifier = modifier
+            .padding(2.dp)
+            .background(fondo, RoundedCornerShape(10.dp))
             .clickable(enabled = sePuedeElegir) { onElegirDia(dia.numero) }
             .padding(vertical = 8.dp)
     )
+}
+
+@Composable
+fun LeyendaDia(
+    color: Color,
+    texto: String,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Spacer(
+            modifier = Modifier
+                .size(12.dp)
+                .background(color, RoundedCornerShape(4.dp))
+        )
+        Text(text = texto, fontSize = 12.sp)
+    }
 }

@@ -1,5 +1,8 @@
 package com.revup.features.crearcuenta.presentation
 
+import com.revup.core.ui.theme.RepairLinkColors
+import androidx.compose.ui.res.painterResource
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -114,10 +117,11 @@ private fun CrearCuentaContent(
                     .clickable { onVolver() },
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = "‹",
-                    fontSize = 32.sp,
-                    color = Color.Black
+                Icon(
+                    painter = painterResource(R.drawable.ic_left),
+                    contentDescription = null,
+                    tint = RepairLinkColors.PetrolBlue,
+                    modifier = Modifier.size(20.dp)
                 )
             }
 
@@ -179,7 +183,12 @@ private fun CrearCuentaContent(
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text(stringResource(R.string.crear_correo_ejemplo)) },
             leadingIcon = {
-                Text(text = "✉", fontSize = 18.sp)
+                Icon(
+                    painter = painterResource(R.drawable.ic_mail),
+                    contentDescription = null,
+                    tint = RepairLinkColors.Muted,
+                    modifier = Modifier.size(18.dp)
+                )
             },
             lineLimits = TextFieldLineLimits.SingleLine,
             keyboardOptions = KeyboardOptions(
@@ -202,7 +211,12 @@ private fun CrearCuentaContent(
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text(stringResource(R.string.crear_telefono_ejemplo)) },
             leadingIcon = {
-                Text(text = "☎", fontSize = 18.sp)
+                Icon(
+                    painter = painterResource(R.drawable.ic_phone),
+                    contentDescription = null,
+                    tint = RepairLinkColors.Muted,
+                    modifier = Modifier.size(18.dp)
+                )
             },
             lineLimits = TextFieldLineLimits.SingleLine,
             keyboardOptions = KeyboardOptions(
@@ -225,15 +239,21 @@ private fun CrearCuentaContent(
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text(stringResource(R.string.crear_contrasena_ejemplo)) },
             leadingIcon = {
-                Text(text = "🔒", fontSize = 18.sp)
+                Icon(
+                    painter = painterResource(R.drawable.ic_lock),
+                    contentDescription = null,
+                    tint = RepairLinkColors.Muted,
+                    modifier = Modifier.size(18.dp)
+                )
             },
             trailingIcon = {
-                Text(
-                    text = if (mostrarContrasena) "◉" else "◎",
-                    fontSize = 20.sp,
-                    modifier = Modifier.clickable {
-                        mostrarContrasena = !mostrarContrasena
-                    }
+                Icon(
+                    painter = painterResource(R.drawable.ic_eye),
+                    contentDescription = null,
+                    tint = if (mostrarContrasena) RepairLinkColors.PetrolBlue else RepairLinkColors.Muted,
+                    modifier = Modifier
+                        .size(20.dp)
+                        .clickable { mostrarContrasena = !mostrarContrasena }
                 )
             },
             textObfuscationMode = if (mostrarContrasena) {

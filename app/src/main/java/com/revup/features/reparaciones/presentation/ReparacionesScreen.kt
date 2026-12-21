@@ -1,5 +1,8 @@
 package com.revup.features.reparaciones.presentation
 
+import com.revup.core.ui.theme.RepairLinkColors
+import androidx.compose.ui.res.painterResource
+import com.revup.core.ui.components.BarraInferior
 import androidx.compose.foundation.layout.*
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.material3.*
@@ -55,11 +58,19 @@ fun ReparacionesScreen(
             Card(
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(
-                    stringResource(R.string.rep_aviso),
+                Row(
                     modifier = Modifier.padding(16.dp),
-                    fontSize = 13.sp
-                )
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_check),
+                        contentDescription = null,
+                        tint = RepairLinkColors.Success,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Text(stringResource(R.string.rep_aviso), fontSize = 13.sp)
+                }
             }
 
             Card(
@@ -73,10 +84,18 @@ fun ReparacionesScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text(
-                            text = "🚗 Renault Clio 3",
-                            fontWeight = FontWeight.Bold
-                        )
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_car),
+                                contentDescription = null,
+                                tint = RepairLinkColors.Secondary,
+                                modifier = Modifier.size(22.dp)
+                            )
+                            Text(text = "Renault Clio 3", fontWeight = FontWeight.Bold)
+                        }
 
                         Text(
                             stringResource(R.string.comun_en_reparacion),
@@ -89,10 +108,18 @@ fun ReparacionesScreen(
                         fontSize = 11.sp
                     )
 
-                    Text(
-                        text = "🔧 Talleres Hermanos Ruiz",
-                        fontSize = 12.sp
-                    )
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_wrench),
+                            contentDescription = null,
+                            tint = RepairLinkColors.Muted,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Text(text = "Talleres Hermanos Ruiz", fontSize = 12.sp)
+                    }
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -121,28 +148,12 @@ fun ReparacionesScreen(
         Spacer(modifier = Modifier.weight(1f))
 
 
-        NavigationBar {
-            NavigationBarItem(
-                selected = false,
-                onClick = { onTalleres() },
-                icon = { Text("🔧") },
-                label = { Text(stringResource(R.string.comun_talleres)) }
-            )
-
-            NavigationBarItem(
-                selected = true,
-                onClick = { onMisCoches() },
-                icon = { Text("🚗") },
-                label = { Text(stringResource(R.string.comun_mis_coches)) }
-            )
-
-            NavigationBarItem(
-                selected = false,
-                onClick = { onPerfil() },
-                icon = { Text("👤") },
-                label = { Text(stringResource(R.string.comun_perfil)) }
-            )
-        }
+        BarraInferior(
+            seleccionada = "Mis coches",
+            onTalleres = onTalleres,
+            onMisCoches = onMisCoches,
+            onPerfil = onPerfil
+        )
     }
 }
 

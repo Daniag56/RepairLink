@@ -199,7 +199,7 @@ fun SeguimientoContent(
 
             // PASO 1: COCHE RECIBIDO
             PasoSeguimiento(
-                icono = "✓",
+                icono = R.drawable.ic_check,
                 titulo = stringResource(R.string.seg_recibido),
                 detalle = stringResource(R.string.seg_recibido_detalle),
                 colorIcono = RepairLinkColors.White,
@@ -210,7 +210,7 @@ fun SeguimientoContent(
 
             // PASO 2: REVISIÓN COMPLETADA
             PasoSeguimiento(
-                icono = "✓",
+                icono = R.drawable.ic_check,
                 titulo = stringResource(R.string.seg_revision),
                 detalle = stringResource(R.string.seg_revision_detalle),
                 colorIcono = RepairLinkColors.White,
@@ -221,7 +221,7 @@ fun SeguimientoContent(
 
             // PASO 3: PRESUPUESTO ACEPTADO
             PasoSeguimiento(
-                icono = "✓",
+                icono = R.drawable.ic_check,
                 titulo = stringResource(R.string.seg_presupuesto),
                 detalle = stringResource(R.string.seg_presupuesto_detalle),
                 colorIcono = RepairLinkColors.White,
@@ -232,7 +232,7 @@ fun SeguimientoContent(
 
             // PASO 4: PIEZAS PEDIDAS
             PasoSeguimiento(
-                icono = "✓",
+                icono = R.drawable.ic_check,
                 titulo = stringResource(R.string.seg_piezas),
                 detalle = stringResource(R.string.seg_piezas_detalle),
                 colorIcono = RepairLinkColors.White,
@@ -243,7 +243,7 @@ fun SeguimientoContent(
 
             // PASO ACTUAL: EN REPARACIÓN
             PasoSeguimiento(
-                icono = "🔧",
+                icono = R.drawable.ic_wrench,
                 titulo = stringResource(R.string.comun_en_reparacion),
                 detalle = stringResource(R.string.seg_en_reparacion_detalle),
                 colorIcono = RepairLinkColors.White,
@@ -255,7 +255,7 @@ fun SeguimientoContent(
 
             // PASO PENDIENTE: LISTO PARA RECOGER
             PasoSeguimiento(
-                icono = "⚐",
+                icono = R.drawable.ic_flag,
                 titulo = stringResource(R.string.seg_listo),
                 detalle = stringResource(R.string.seg_listo_detalle),
                 colorIcono = RepairLinkColors.Muted,
@@ -294,7 +294,7 @@ fun SeguimientoContent(
 
 @Composable
 fun PasoSeguimiento(
-    icono: String,
+    icono: Int,
     titulo: String,
     detalle: String,
     colorIcono: Color,
@@ -335,11 +335,11 @@ fun PasoSeguimiento(
                     ),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = icono,
-                    fontSize = if (icono == "🔧") 13.sp else 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = colorIcono
+                Icon(
+                    painter = painterResource(icono),
+                    contentDescription = null,
+                    tint = colorIcono,
+                    modifier = Modifier.size(16.dp)
                 )
             }
 

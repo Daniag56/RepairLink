@@ -39,16 +39,16 @@
     <string name="home_reparaciones">Mis reparaciones</string>
     <string name="rep_anadir">+ Añadir</string>
     <string name="rep_resumen">1 vehículos · 0 en el taller</string>
-    <string name="rep_aviso">✓ Cita solicitada: jueves 8 oct, 10:30 en Talleres Hermanos Ruíz</string>
+    <string name="rep_aviso">Cita solicitada: jueves 8 oct, 10:30 en Talleres Hermanos Ruíz</string>
     <string name="talleres_titulo">Talleres cerca de ti</string>
     <string name="talleres_usar_ubicacion">Usar mi ubicación actual</string>
     <string name="talleres_ubicacion_activada">Ubicación activada</string>
-    <string name="talleres_buscar">🔍 Buscar taller o servicio</string>
+    <string name="talleres_buscar">Buscar taller o servicio</string>
     <string name="talleres_todos">Todos</string>
     <string name="talleres_mecanica">Mecánica</string>
     <string name="talleres_neumaticos">Neumáticos</string>
     <string name="talleres_vacio">No hay talleres disponibles</string>
-    <string name="talleres_destacado">⭐ Destacado</string>
+    <string name="talleres_destacado">Destacado</string>
     <string name="talleres_ver_calendario">Ver calendario</string>
     <string name="coches_resumen">Vehículos: %1$d · En el taller: %2$d</string>
     <string name="coches_anadir">Añadir</string>
@@ -75,7 +75,7 @@
     <string name="chat_hoy">Hoy</string>
     <string name="chat_mensaje_1">Hemos terminado la revisión. Los discos delanteros están al límite; te recomendamos cambiarlos junto con las pastillas.</string>
     <string name="chat_presupuesto">Presupuesto</string>
-    <string name="chat_aceptado">✓ Aceptado</string>
+    <string name="chat_aceptado">Aceptado</string>
     <string name="chat_mensaje_2">Vale, adelante con el cambio. ¿Para cuándo estaría?</string>
     <string name="chat_mensaje_3">Hoy a las 18:00 lo tienes listo.</string>
     <string name="chat_mensaje_4">Perfecto, gracias.</string>
@@ -91,7 +91,7 @@
     <string name="cita_volver_inicio">Volver al inicio</string>
     <string name="dia_direccion">C/ Ejemplo 12 · Taller multimarca</string>
     <string name="dia_elige">Elige un día</string>
-    <string name="dia_mes">"‹  Octubre 2026  ›"</string>
+    <string name="dia_mes">Octubre 2026</string>
     <string name="dia_lunes">L</string>
     <string name="dia_martes">M</string>
     <string name="dia_miercoles">X</string>
@@ -99,7 +99,9 @@
     <string name="dia_viernes">V</string>
     <string name="dia_sabado">S</string>
     <string name="dia_domingo">D</string>
-    <string name="dia_leyenda">"• = pocas horas   ✕ = completo"</string>
+    <string name="dia_libre">Libre</string>
+    <string name="dia_pocas_horas">Pocas horas</string>
+    <string name="dia_completo">Completo</string>
     <string name="dia_horas_libres">6 horas libres</string>
     <string name="dia_ver_horas">Ver horas</string>
     <string name="hora_libres">6 libres</string>
@@ -108,7 +110,7 @@
     <string name="hora_comentario">Comentario para el taller (opcional)</string>
     <string name="hora_comentario_ejemplo">Ej.: chirrían los frenos al parar</string>
     <string name="hora_solicitar">Solicitar cita · %1$s</string>
-    <string name="ficha_valoracion">⭐ 4,9 (312 opiniones) · 0,8 km · C/ Ejemplo 12</string>
+    <string name="ficha_valoracion">4,9 (312 opiniones) · 0,8 km · C/ Ejemplo 12</string>
     <string name="ficha_cambio_aceite">Cambio de aceite</string>
     <string name="ficha_oferta">Aceite y filtro · hasta el 30 nov</string>
     <string name="ficha_horario">Horario</string>

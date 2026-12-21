@@ -226,7 +226,7 @@ private fun PerfilDatosContent(
         ) {
             Column {
                 FilaPerfil(
-                    icono = "◷",
+                    icono = R.drawable.ic_calendar,
                     titulo = stringResource(R.string.comun_mis_citas),
                     onClick = onMisCitas
                 )
@@ -234,26 +234,26 @@ private fun PerfilDatosContent(
                 Divider()
 
                 FilaPerfil(
+                    icono = R.drawable.ic_car_tab,
                     titulo = stringResource(R.string.comun_mis_coches),
-                    iconoResource = R.drawable.ic_car_tab,
                     onClick = onMisCoches
                 )
 
                 Divider()
 
                 FilaPerfil(
-                    "●",
+                    R.drawable.ic_bell,
                     stringResource(R.string.perfil_notificaciones),
                     notificaciones
                 )
 
                 Divider()
 
-                FilaPerfil("◇", stringResource(R.string.perfil_privacidad))
+                FilaPerfil(R.drawable.ic_shield, stringResource(R.string.perfil_privacidad))
 
                 Divider()
 
-                FilaPerfil("?", stringResource(R.string.perfil_ayuda))
+                FilaPerfil(R.drawable.ic_help, stringResource(R.string.perfil_ayuda))
             }
         }
 
@@ -293,13 +293,14 @@ private fun PerfilDatosContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp),
-                horizontalArrangement = Arrangement.Center,
+                horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = "↪",
-                    fontSize = 20.sp,
-                    color = MaterialTheme.colorScheme.error
+                Icon(
+                    painter = painterResource(R.drawable.ic_logout),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.size(18.dp)
                 )
 
                 Text(
@@ -318,10 +319,9 @@ private fun PerfilDatosContent(
 
 @Composable
 fun FilaPerfil(
-    icono: String = "",
+    icono: Int,
     titulo: String,
     notificaciones: Int = 0,
-    iconoResource: Int = 0,
     onClick: () -> Unit = {}
 ) {
     Row(
@@ -332,20 +332,12 @@ fun FilaPerfil(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        if (iconoResource != 0) {
-            Icon(
-                painter = painterResource(iconoResource),
-                contentDescription = null,
-                modifier = Modifier.size(20.dp),
-                tint = MaterialTheme.colorScheme.primary
-            )
-        } else {
-            Text(
-                text = icono,
-                fontSize = 20.sp,
-                color = MaterialTheme.colorScheme.primary
-            )
-        }
+        Icon(
+            painter = painterResource(icono),
+            contentDescription = null,
+            modifier = Modifier.size(20.dp),
+            tint = MaterialTheme.colorScheme.primary
+        )
 
         Text(
             text = titulo,
@@ -375,10 +367,11 @@ fun FilaPerfil(
             }
         }
 
-        Text(
-            text = "›",
-            fontSize = 24.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+        Icon(
+            painter = painterResource(R.drawable.ic_right),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(16.dp)
         )
     }
 }

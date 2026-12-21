@@ -1,6 +1,7 @@
 
 package com.revup.features.home.presentation
 
+import com.revup.core.ui.components.BarraInferior
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,29 +33,12 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.weight(1f))
 
-        NavigationBar {
-
-            NavigationBarItem(
-                selected = false,
-                onClick = { onTalleres() },
-                icon = { Text("🔧") },
-                label = { Text(stringResource(R.string.comun_talleres)) }
-            )
-
-            NavigationBarItem(
-                selected = false,
-                onClick = { onMisCoches() },
-                icon = { Text("🚗") },
-                label = { Text(stringResource(R.string.comun_mis_coches)) }
-            )
-
-            NavigationBarItem(
-                selected = false,
-                onClick = { onPerfil() },
-                icon = { Text("👤") },
-                label = { Text(stringResource(R.string.comun_perfil)) }
-            )
-        }
+        BarraInferior(
+            seleccionada = "",
+            onTalleres = onTalleres,
+            onMisCoches = onMisCoches,
+            onPerfil = onPerfil
+        )
     }
 }
 
