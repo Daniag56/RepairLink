@@ -6,6 +6,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.revup.features.auth.presentation.LoginScreen
 import com.revup.features.citasolicitada.presentation.CitaSolicitadaScreen
 import com.revup.features.chattaller.presentation.ChatTallerScreen
@@ -105,8 +106,8 @@ fun AppNavHost(
 
         composable(Routes.Talleres.route) {
             TalleresScreen(
-                onVerTaller = {
-                    navController.navigate(Routes.FichaTaller.route)
+                onVerTaller = { tallerId, nombre ->
+                    navController.navigate(Routes.FichaTaller(tallerId,nombre))
                 },
                 onTalleres = {},
                 onMisCoches = {
@@ -178,40 +179,44 @@ fun AppNavHost(
             )
         }
 
-        composable(Routes.FichaTaller.route) {
+        composable<Routes.FichaTaller> { backStackEntry ->
+            val ruta = backStackEntry.toRoute<Routes.FichaTaller>()
             FichaTallerScreen(
                 onVolver = {
                     navController.popBackStack()
                 },
                 onReservarCita = {
-                    navController.navigate(Routes.ElegirDia.route)
+                    navController.navigate(Routes.ElegirDia(ruta.tallerId, ruta.nombre))
                 }
             )
         }
 
-        composable(Routes.ElegirDia.route) {
+        composable<Routes.ElegirDia> { backStackEntry ->
+            val ruta = backStackEntry.toRoute<Routes.ElegirDia>()
             ElegirDiaScreen(
                 onVolver = {
                     navController.popBackStack()
                 },
-                onVerHoras = {
-                    navController.navigate(Routes.ElegirHora.route)
+                onVerHoras = { fecha ->
+                    navController.navigate(Routes.ElegirHora(ruta.tallerId, ruta.nombre, fecha))
                 }
             )
         }
 
-        composable(Routes.ElegirHora.route) {
+        composable<Routes.ElegirHora> {
             ElegirHoraScreen(
                 onVolver = {
                     navController.popBackStack()
                 },
-                onSolicitarCita = {
-                    navController.navigate(Routes.CitaSolicitada.route)
+                onSolicitarCita = { citaId ->
+                    navController.navigate(Routes.CitaSolicitada(citaId)){
+                        popUpTo(Routes.Talleres.route)
+                    }
                 }
             )
         }
 
-        composable(Routes.CitaSolicitada.route) {
+        composable<Routes.CitaSolicitada> {
             CitaSolicitadaScreen(
                 onVerMisCitas = {
                     navController.navigate(Routes.MisCitas.route)

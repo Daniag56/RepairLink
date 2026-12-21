@@ -1,28 +1,19 @@
 package com.revup.features.miscitas.data.remote
 
 import com.revup.core.remote.RepairLinkApi
-import com.revup.features.auth.data.remote.RepairLinkCitaBody
+import java.io.IOException
 import javax.inject.Inject
 
 class CitasRemoteDataSourceImpl @Inject constructor(
     private val _api: RepairLinkApi
 ): CitasRemoteDataSource {
-    override suspend fun createCita(
-        tallerId: Int,
-        cocheId: Int,
-        fecha: String,
-        hora: String,
-        motivo: String,
-        descripcion: String
-    ): Boolean {
-        val response = _api.createCita(citaBody = RepairLinkCitaBody(
-            tallerId = tallerId,
-            cocheId = cocheId,
-            fecha = fecha,
-            hora = hora,
-            motivo = motivo,
-            descripcion = descripcion
-        ))
-        return response.isSuccessful
+
+    override suspend fun crearCita(cita: NuevaCitaDto): CitaDto{
+        val respuesta = _api.crearCita(cita)
+        val citaCreada = respuesta.body()
+        if (!respuesta.isSuccessful || citaCreada == null){
+            throw IOException("La API a contestado ${respuesta.code()}")
+        }
+        return citaCreada
     }
 }

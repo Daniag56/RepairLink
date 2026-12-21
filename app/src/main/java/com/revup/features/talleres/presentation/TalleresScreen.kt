@@ -33,7 +33,7 @@ import com.revup.core.ui.theme.RepairLinkColors
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
 fun TalleresScreen(
-    onVerTaller: () -> Unit,
+    onVerTaller: (Int, String) -> Unit,
     onTalleres: () -> Unit,
     onMisCoches: () -> Unit,
     onPerfil: () -> Unit,
@@ -71,7 +71,7 @@ fun TalleresContent(
     uiState: TalleresUiState,
     ubicacionConcedida: Boolean,
     onPedirUbicacion: () -> Unit,
-    onVerTaller: () -> Unit,
+    onVerTaller: (Int, String) -> Unit,
     onTalleres: () -> Unit,
     onMisCoches: () -> Unit,
     onPerfil: () -> Unit,
@@ -272,7 +272,7 @@ fun TalleresContent(
                         uiState.talleres.forEach { taller ->
                             TallerCard(
                                 taller = taller,
-                                onVerTaller = onVerTaller
+                                onVerTaller = { onVerTaller(taller.id, taller.nombre)}
                             )
                         }
                     }
@@ -496,7 +496,9 @@ fun TallerCard(
 
         // TARJETA NORMAL, MÁS COMPACTA
         Card(
-            modifier = modifier.fillMaxWidth(),
+            modifier = modifier
+                .fillMaxWidth()
+                .clickable(onClick = onVerTaller),
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(
                 containerColor = RepairLinkColors.White
@@ -591,6 +593,7 @@ fun TalleresScreenPreview() {
             uiState = TalleresUiState.Success(
                 talleres = listOf(
                     TallerUi(
+                        id = 1,
                         nombre = "Talleres Hermanos Ruiz",
                         destacado = true,
                         valoracion = 4.9,
@@ -606,6 +609,7 @@ fun TalleresScreenPreview() {
                         disponibilidad = "Hoy · 16:30"
                     ),
                     TallerUi(
+                        id = 2,
                         nombre = "AutoService Costa",
                         destacado = false,
                         valoracion = 4.8,
@@ -616,6 +620,7 @@ fun TalleresScreenPreview() {
                         disponibilidad = "Mañana · 09:00"
                     ),
                     TallerUi(
+                        id = 3,
                         nombre = "Neumáticos y Frenos Delta",
                         destacado = false,
                         valoracion = 4.7,
@@ -629,7 +634,7 @@ fun TalleresScreenPreview() {
             ),
             ubicacionConcedida = false,
             onPedirUbicacion = {},
-            onVerTaller = {},
+            onVerTaller = { _, _ ->},
             onTalleres = {},
             onMisCoches = {},
             onPerfil = {},
@@ -646,7 +651,7 @@ fun TalleresInitialPreview() {
             uiState = TalleresUiState.Initial,
             ubicacionConcedida = false,
             onPedirUbicacion = {},
-            onVerTaller = {},
+            onVerTaller = { _, _ ->},
             onTalleres = {},
             onMisCoches = {},
             onPerfil = {},
@@ -663,7 +668,7 @@ fun TalleresLoadingPreview() {
             uiState = TalleresUiState.Loading,
             ubicacionConcedida = false,
             onPedirUbicacion = {},
-            onVerTaller = {},
+            onVerTaller = { _, _ ->},
             onTalleres = {},
             onMisCoches = {},
             onPerfil = {},
@@ -680,7 +685,7 @@ fun TalleresEmptyPreview() {
             uiState = TalleresUiState.Empty,
             ubicacionConcedida = false,
             onPedirUbicacion = {},
-            onVerTaller = {},
+            onVerTaller = { _, _ -> },
             onTalleres = {},
             onMisCoches = {},
             onPerfil = {},
@@ -699,7 +704,7 @@ fun TalleresErrorPreview() {
             ),
             ubicacionConcedida = false,
             onPedirUbicacion = {},
-            onVerTaller = {},
+            onVerTaller = { _, _ -> },
             onTalleres = {},
             onMisCoches = {},
             onPerfil = {},

@@ -2,7 +2,7 @@ package com.revup.features.miscoches.data.remote
 
 import com.revup.core.remote.RepairLinkApi
 import com.revup.features.miscoches.data.local.CocheEntity
-import retrofit2.HttpException
+import java.io.IOException
 import javax.inject.Inject
 
 class CochesRemoteDataSourceImpl @Inject constructor(
@@ -13,7 +13,7 @@ class CochesRemoteDataSourceImpl @Inject constructor(
         val response = api.readAllCoches()
 
         if (!response.isSuccessful) {
-            throw HttpException(response)
+            throw IOException("La API respondió ${response.code()}")
         }
 
         return response.body().orEmpty().map { it.toEntity() }
