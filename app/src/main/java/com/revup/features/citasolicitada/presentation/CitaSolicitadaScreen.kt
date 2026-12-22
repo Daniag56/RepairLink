@@ -1,5 +1,11 @@
 package com.revup.features.citasolicitada.presentation
 
+import androidx.compose.material3.CardDefaults
+import androidx.compose.foundation.shape.CircleShape
+import com.revup.core.ui.theme.RepairLinkColors
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.res.painterResource
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -88,7 +94,19 @@ fun CitaSolicitadaContent(
     ) {
         Spacer(modifier = Modifier.height(40.dp))
 
-        Text(text = "✓", fontSize = 48.sp, fontWeight = FontWeight.Bold)
+        Card(
+            shape = CircleShape,
+            colors = CardDefaults.cardColors(
+                containerColor = RepairLinkColors.SuccessSoft
+            )
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_check),
+                contentDescription = null,
+                tint = RepairLinkColors.Success,
+                modifier = Modifier.padding(24.dp).size(48.dp)
+            )
+        }
 
         Text(stringResource(R.string.cita_solicitada), fontSize = 26.sp, fontWeight = FontWeight.Bold)
 

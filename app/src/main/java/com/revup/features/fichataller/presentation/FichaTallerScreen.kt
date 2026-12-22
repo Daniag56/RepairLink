@@ -1,5 +1,6 @@
 package com.revup.features.fichataller.presentation
 
+import com.revup.core.ui.theme.RepairLinkColors
 import androidx.compose.material3.Icon
 import androidx.compose.ui.res.painterResource
 import com.revup.R
@@ -75,7 +76,11 @@ fun FichaTallerContent(
                 Icon(painter = painterResource(R.drawable.ic_left), contentDescription = null)
             }
             OutlinedButton(onClick = {}) {
-                Text("☆", fontSize = 18.sp)
+                Icon(
+                    painter = painterResource(R.drawable.ic_star_outline),
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp)
+                )
             }
         }
 
@@ -94,7 +99,18 @@ fun FichaTallerContent(
             }
         }
 
-        Text(stringResource(R.string.ficha_valoracion), fontSize = 13.sp)
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_star),
+                contentDescription = null,
+                tint = RepairLinkColors.OrangePrimary,
+                modifier = Modifier.size(15.dp)
+            )
+            Text(stringResource(R.string.ficha_valoracion), fontSize = 13.sp)
+        }
 
         Text(stringResource(R.string.comun_servicios), fontSize = 12.sp, fontWeight = FontWeight.Bold)
 
@@ -136,7 +152,16 @@ fun FichaTallerContent(
                     Text(stringResource(R.string.ficha_opiniones), fontSize = 16.sp, fontWeight = FontWeight.Bold)
                     Text(stringResource(R.string.ficha_ver_todas), fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 }
-                Text(text = "⭐⭐⭐⭐⭐", fontSize = 13.sp)
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    repeat(5) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_star),
+                            contentDescription = null,
+                            tint = RepairLinkColors.OrangePrimary,
+                            modifier = Modifier.size(13.dp)
+                        )
+                    }
+                }
                 Text(stringResource(R.string.ficha_opinion), fontSize = 13.sp)
             }
         }
@@ -148,7 +173,11 @@ fun FichaTallerContent(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             OutlinedButton(onClick = {}) {
-                Text("💬")
+                Icon(
+                    painter = painterResource(R.drawable.ic_chat),
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp)
+                )
             }
             Button(
                 onClick = { onReservarCita() },

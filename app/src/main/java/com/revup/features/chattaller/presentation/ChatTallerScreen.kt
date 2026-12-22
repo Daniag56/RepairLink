@@ -1,5 +1,7 @@
 package com.revup.features.chattaller.presentation
 
+import androidx.compose.ui.res.painterResource
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -66,10 +68,11 @@ fun ChatTallerScreen(
                         .background(RepairLinkColors.Bg, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = "‹",
-                        fontSize = 32.sp,
-                        color = RepairLinkColors.Black
+                    Icon(
+                        painter = painterResource(R.drawable.ic_left),
+                        contentDescription = null,
+                        tint = RepairLinkColors.PetrolBlue,
+                        modifier = Modifier.size(20.dp)
                     )
                 }
 
@@ -213,14 +216,23 @@ fun ChatTallerScreen(
                             modifier = Modifier.weight(1f)
                         )
 
-                        Box(
+                        Row(
                             modifier = Modifier
                                 .background(
                                     RepairLinkColors.SuccessSoft,
                                     RoundedCornerShape(20.dp)
                                 )
-                                .padding(horizontal = 9.dp, vertical = 5.dp)
+                                .padding(horizontal = 9.dp, vertical = 5.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_check),
+                                contentDescription = null,
+                                tint = RepairLinkColors.Success,
+                                modifier = Modifier.size(12.dp)
+                            )
+
                             Text(
                                 stringResource(R.string.chat_aceptado),
                                 fontSize = 11.sp,
@@ -292,10 +304,11 @@ fun ChatTallerScreen(
                     ),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = "+",
-                    fontSize = 26.sp,
-                    color = RepairLinkColors.Ink
+                Icon(
+                    painter = painterResource(R.drawable.ic_plus),
+                    contentDescription = null,
+                    tint = RepairLinkColors.Ink,
+                    modifier = Modifier.size(18.dp)
                 )
             }
 
@@ -335,10 +348,11 @@ fun ChatTallerScreen(
                     ),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = "➤",
-                    fontSize = 20.sp,
-                    color = RepairLinkColors.White
+                Icon(
+                    painter = painterResource(R.drawable.ic_send),
+                    contentDescription = null,
+                    tint = RepairLinkColors.White,
+                    modifier = Modifier.size(18.dp)
                 )
             }
         }

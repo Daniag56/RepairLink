@@ -1,7 +1,6 @@
 package com.revup.features.talleres.presentation
 
 import android.Manifest
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -14,7 +13,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -102,13 +100,21 @@ fun TalleresContent(
             Row(
                 modifier = Modifier
                     .clickable(onClick = onPedirUbicacion),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_pin),
+                    contentDescription = null,
+                    tint = RepairLinkColors.Secondary,
+                    modifier = Modifier.size(14.dp)
+                )
+
                 Text(
                     text = if (ubicacionConcedida) {
-                        "⌖ Tu ubicación · Ubicación activada"
+                        "Tu ubicación · Ubicación activada"
                     } else {
-                        "⌖ Tu ubicación · Cerca de ti"
+                        "Tu ubicación · Cerca de ti"
                     },
                     fontSize = 12.sp,
                     color = RepairLinkColors.Muted
@@ -131,11 +137,11 @@ fun TalleresContent(
                     .padding(5.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = "⌕",
-                    modifier = Modifier.padding(start = 10.dp),
-                    fontSize = 22.sp,
-                    color = RepairLinkColors.Muted
+                Icon(
+                    painter = painterResource(R.drawable.ic_search),
+                    contentDescription = null,
+                    tint = RepairLinkColors.Muted,
+                    modifier = Modifier.padding(start = 10.dp).size(18.dp)
                 )
 
                 Text(
@@ -156,48 +162,12 @@ fun TalleresContent(
                             shape = RoundedCornerShape(9.dp)
                         )
                 ) {
-                    Canvas(modifier = Modifier.size(24.dp)) {
-                        val grosor = 2.dp.toPx()
-
-                        drawLine(
-                            color = RepairLinkColors.White,
-                            start = Offset(size.width * 0.15f, size.height * 0.25f),
-                            end = Offset(size.width * 0.85f, size.height * 0.25f),
-                            strokeWidth = grosor
-                        )
-
-                        drawLine(
-                            color = RepairLinkColors.White,
-                            start = Offset(size.width * 0.15f, size.height * 0.5f),
-                            end = Offset(size.width * 0.85f, size.height * 0.5f),
-                            strokeWidth = grosor
-                        )
-
-                        drawLine(
-                            color = RepairLinkColors.White,
-                            start = Offset(size.width * 0.15f, size.height * 0.75f),
-                            end = Offset(size.width * 0.85f, size.height * 0.75f),
-                            strokeWidth = grosor
-                        )
-
-                        drawCircle(
-                            color = RepairLinkColors.White,
-                            radius = 3.dp.toPx(),
-                            center = Offset(size.width * 0.4f, size.height * 0.25f)
-                        )
-
-                        drawCircle(
-                            color = RepairLinkColors.White,
-                            radius = 3.dp.toPx(),
-                            center = Offset(size.width * 0.7f, size.height * 0.5f)
-                        )
-
-                        drawCircle(
-                            color = RepairLinkColors.White,
-                            radius = 3.dp.toPx(),
-                            center = Offset(size.width * 0.3f, size.height * 0.75f)
-                        )
-                    }
+                    Icon(
+                        painter = painterResource(R.drawable.ic_filter),
+                        contentDescription = null,
+                        tint = RepairLinkColors.White,
+                        modifier = Modifier.size(18.dp)
+                    )
                 }
             }
 
@@ -344,8 +314,7 @@ fun TallerCard(
                         .padding(14.dp)
                 ) {
                     // Etiqueta naranja arriba a la izquierda
-                    Text(
-                        text = "★  ${stringResource(R.string.talleres_destacado)}",
+                    Row(
                         modifier = Modifier
                             .align(Alignment.TopStart)
                             .background(
@@ -356,10 +325,23 @@ fun TallerCard(
                                 horizontal = 11.dp,
                                 vertical = 5.dp
                             ),
-                        color = RepairLinkColors.PetrolBlue,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold
-                    )
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_star),
+                            contentDescription = null,
+                            tint = RepairLinkColors.PetrolBlue,
+                            modifier = Modifier.size(12.dp)
+                        )
+
+                        Text(
+                            text = stringResource(R.string.talleres_destacado),
+                            color = RepairLinkColors.PetrolBlue,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
 
                     // Herramienta dentro del círculo a la derecha
                     Box(
@@ -399,10 +381,11 @@ fun TallerCard(
                     Row(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            text = "★",
-                            color = RepairLinkColors.OrangePrimary,
-                            fontSize = 15.sp
+                        Icon(
+                            painter = painterResource(R.drawable.ic_star),
+                            contentDescription = null,
+                            tint = RepairLinkColors.OrangePrimary,
+                            modifier = Modifier.size(14.dp)
                         )
 
                         Spacer(modifier = Modifier.width(4.dp))
@@ -459,13 +442,25 @@ fun TallerCard(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text(
-                            text = "◷  ${taller.disponibilidad}",
-                            color = RepairLinkColors.Success,
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Medium,
-                            modifier = Modifier.weight(1f)
-                        )
+                        Row(
+                            modifier = Modifier.weight(1f),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_clock),
+                                contentDescription = null,
+                                tint = RepairLinkColors.Success,
+                                modifier = Modifier.size(14.dp)
+                            )
+
+                            Text(
+                                text = taller.disponibilidad,
+                                color = RepairLinkColors.Success,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium
+                            )
+                        }
 
                         Button(
                             onClick = onVerTaller,
@@ -544,10 +539,11 @@ fun TallerCard(
                     Row(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            text = "★",
-                            color = RepairLinkColors.OrangePrimary,
-                            fontSize = 13.sp
+                        Icon(
+                            painter = painterResource(R.drawable.ic_star),
+                            contentDescription = null,
+                            tint = RepairLinkColors.OrangePrimary,
+                            modifier = Modifier.size(13.dp)
                         )
 
                         Spacer(modifier = Modifier.width(3.dp))
@@ -566,19 +562,32 @@ fun TallerCard(
                         )
                     }
 
-                    Text(
-                        text = "◷  ${taller.disponibilidad}",
-                        color = RepairLinkColors.Success,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium
-                    )
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_clock),
+                            contentDescription = null,
+                            tint = RepairLinkColors.Success,
+                            modifier = Modifier.size(13.dp)
+                        )
+
+                        Text(
+                            text = taller.disponibilidad,
+                            color = RepairLinkColors.Success,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
                 }
 
                 // Flecha de la tarjeta
-                Text(
-                    text = "›",
-                    color = RepairLinkColors.Muted,
-                    fontSize = 25.sp
+                Icon(
+                    painter = painterResource(R.drawable.ic_right),
+                    contentDescription = null,
+                    tint = RepairLinkColors.Muted,
+                    modifier = Modifier.size(16.dp)
                 )
             }
         }

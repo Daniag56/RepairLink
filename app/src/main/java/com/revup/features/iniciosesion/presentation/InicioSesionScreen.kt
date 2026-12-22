@@ -1,6 +1,15 @@
 package com.revup.features.iniciosesion.presentation
 
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.foundation.clickable
+import androidx.compose.material3.CardDefaults
+import com.revup.core.ui.theme.RepairLinkColors
+import androidx.compose.ui.res.painterResource
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -122,6 +131,7 @@ fun InicioSesionContent(
 
 ){
     val isError = errorMessage != null
+    var mostrarContrasena by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
         modifier = modifier.fillMaxSize()
@@ -132,11 +142,20 @@ fun InicioSesionContent(
             .padding(20.dp)
     ){
         Button(onClick = onVolver) {
-            Text("<", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Icon(painter = painterResource(R.drawable.ic_left), contentDescription = null)
         }
         Spacer(modifier = Modifier.height(16.dp))
-        Card {
-            Text(text = "",modifier = Modifier.padding(30.dp))
+        Card(
+            colors = CardDefaults.cardColors(
+                containerColor = RepairLinkColors.OrangePrimary
+            )
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_wrench),
+                contentDescription = null,
+                tint = RepairLinkColors.PetrolBlue,
+                modifier = Modifier.padding(16.dp).size(32.dp)
+            )
         }
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -148,6 +167,14 @@ fun InicioSesionContent(
             label = {Text(stringResource(R.string.comun_correo))},
             state = emailState,
             modifier = Modifier.fillMaxWidth(),
+            leadingIcon = {
+                Icon(
+                    painter = painterResource(R.drawable.ic_mail),
+                    contentDescription = null,
+                    tint = RepairLinkColors.Muted,
+                    modifier = Modifier.size(18.dp)
+                )
+            },
             enabled = !isLogginIn,
             lineLimits = TextFieldLineLimits.SingleLine,
             isError = isError
@@ -156,6 +183,29 @@ fun InicioSesionContent(
             label = {Text(stringResource(R.string.comun_contrasena))},
             state = passwordState,
             modifier = Modifier.fillMaxWidth(),
+            leadingIcon = {
+                Icon(
+                    painter = painterResource(R.drawable.ic_lock),
+                    contentDescription = null,
+                    tint = RepairLinkColors.Muted,
+                    modifier = Modifier.size(18.dp)
+                )
+            },
+            trailingIcon = {
+                Icon(
+                    painter = painterResource(R.drawable.ic_eye),
+                    contentDescription = null,
+                    tint = if (mostrarContrasena) RepairLinkColors.PetrolBlue else RepairLinkColors.Muted,
+                    modifier = Modifier
+                        .size(20.dp)
+                        .clickable { mostrarContrasena = !mostrarContrasena }
+                )
+            },
+            textObfuscationMode = if (mostrarContrasena) {
+                TextObfuscationMode.Visible
+            } else {
+                TextObfuscationMode.RevealLastTyped
+            },
             enabled = !isLogginIn,
             isError = isError
         )
