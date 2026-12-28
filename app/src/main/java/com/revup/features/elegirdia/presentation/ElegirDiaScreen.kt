@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.background
@@ -35,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.revup.core.ui.theme.RepairLinkAndroidTheme
+import com.revup.features.talleres.data.Taller
 import androidx.compose.ui.res.stringResource
 
 @Composable
@@ -44,6 +46,7 @@ fun ElegirDiaScreen(
     modifier: Modifier = Modifier,
     viewModel: ElegirDiaViewModel = hiltViewModel()
 ) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
     val semanas by viewModel.semanas.collectAsStateWithLifecycle()
     val textoMes by viewModel.textoMes.collectAsStateWithLifecycle()
     val textoDia by viewModel.textoDia.collectAsStateWithLifecycle()
@@ -51,6 +54,7 @@ fun ElegirDiaScreen(
 
     ElegirDiaContent(
         nombre = viewModel.nombre,
+        state = state,
         semanas = semanas,
         textoMes = textoMes,
         textoDia = textoDia,
@@ -58,6 +62,7 @@ fun ElegirDiaScreen(
         onElegirDia = { numero -> viewModel.onElegirDia(numero) },
         onMesAnterior = { viewModel.onMesAnterior() },
         onMesSiguiente = { viewModel.onMesSiguiente() },
+        onReintentar = { viewModel.cargarTaller() },
         onVolver = onVolver,
         onVerHoras = { onVerHoras(diaElegido.toString()) },
         modifier = modifier
@@ -70,6 +75,16 @@ fun ElegirDiaScreenPreview() {
     RepairLinkAndroidTheme {
         ElegirDiaContent(
             nombre = "Talleres Hermanos Ruiz",
+            state = ElegirDiaState.Success(
+                Taller(
+                    id = 1,
+                    nombre = "Talleres Hermanos Ruiz",
+                    tipo = "Mecánica",
+                    direccion = "C/ Ejemplo 12",
+                    puntos = 4.9,
+                    horario = "L-V 09:00-19:00"
+                )
+            ),
             semanas = listOf(
                 listOf(
                     DiaUi(0, "Vacío"),
@@ -96,6 +111,7 @@ fun ElegirDiaScreenPreview() {
             onElegirDia = {},
             onMesAnterior = {},
             onMesSiguiente = {},
+            onReintentar = {},
             onVolver = {},
             onVerHoras = {}
         )
@@ -105,6 +121,7 @@ fun ElegirDiaScreenPreview() {
 @Composable
 fun ElegirDiaContent(
     nombre: String,
+    state: ElegirDiaState,
     semanas: List<List<DiaUi>>,
     textoMes: String,
     textoDia: String,
@@ -112,6 +129,7 @@ fun ElegirDiaContent(
     onElegirDia: (Int) -> Unit,
     onMesAnterior: () -> Unit,
     onMesSiguiente: () -> Unit,
+    onReintentar: () -> Unit,
     onVolver: () -> Unit,
     onVerHoras: () -> Unit,
     modifier: Modifier = Modifier
@@ -132,41 +150,56 @@ fun ElegirDiaContent(
             Text(text = nombre, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         }
 
-        Card(modifier = Modifier.fillMaxWidth()) {
-            Row(
-                modifier = Modifier.padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Card(
-                    shape = CircleShape,
-                    colors = CardDefaults.cardColors(
-                        containerColor = RepairLinkColors.PetrolBlue
-                    )
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_wrench),
-                        contentDescription = null,
-                        tint = RepairLinkColors.White,
-                        modifier = Modifier.padding(14.dp).size(24.dp)
-                    )
+        when (val estado = state) {
+            ElegirDiaState.Loading -> {
+                CircularProgressIndicator()
+            }
+
+            is ElegirDiaState.Error -> {
+                Text(text = estado.mensaje, fontSize = 16.sp)
+                Button(onClick = { onReintentar() }) {
+                    Text(stringResource(R.string.comun_reintentar))
                 }
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(stringResource(R.string.comun_abierto), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            }
+
+            is ElegirDiaState.Success -> {
+                Card(modifier = Modifier.fillMaxWidth()) {
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier.padding(16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_star),
-                            contentDescription = null,
-                            tint = RepairLinkColors.Ink,
-                            modifier = Modifier.size(13.dp)
-                        )
-                        Text(text = "4,9 (312) · 0,8 km", fontSize = 13.sp)
+                        Card(
+                            shape = CircleShape,
+                            colors = CardDefaults.cardColors(
+                                containerColor = RepairLinkColors.PetrolBlue
+                            )
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_wrench),
+                                contentDescription = null,
+                                tint = RepairLinkColors.White,
+                                modifier = Modifier.padding(14.dp).size(24.dp)
+                            )
+                        }
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(text = estado.taller.tipo, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_star),
+                                    contentDescription = null,
+                                    tint = RepairLinkColors.Ink,
+                                    modifier = Modifier.size(13.dp)
+                                )
+                                Text(text = estado.taller.puntos.toString().replace(".", ","), fontSize = 13.sp)
+                            }
+                            Text(text = estado.taller.direccion, fontSize = 13.sp)
+                            Text(text = estado.taller.horario, fontSize = 12.sp)
+                        }
                     }
-                    Text(stringResource(R.string.dia_direccion), fontSize = 13.sp)
-                    Text(stringResource(R.string.comun_servicios), fontSize = 12.sp)
                 }
             }
         }
