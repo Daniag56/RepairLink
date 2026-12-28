@@ -22,7 +22,7 @@ class FichaTallerViewModel @Inject constructor(
     private val ruta = savedStateHandle.toRoute<Routes.FichaTaller>()
 
     private val _state = MutableStateFlow<FichaTallerState>(FichaTallerState.Loading)
-    private val state = _state.asStateFlow()
+    val state = _state.asStateFlow()
 
     init {
         cargarTaller()
