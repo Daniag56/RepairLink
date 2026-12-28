@@ -2,6 +2,7 @@ package com.revup.features.talleres.data.remote
 
 import com.revup.core.remote.RepairLinkApi
 import com.revup.features.talleres.data.Taller
+import java.io.IOException
 import javax.inject.Inject
 
 class TalleresRemoteDataSourceImpl @Inject constructor(
@@ -9,15 +10,12 @@ class TalleresRemoteDataSourceImpl @Inject constructor(
 ) : TalleresRemoteDataSource {
 
     override suspend fun readAllTalleres(): List<Taller> {
-        val response = _api.readAllTalleres()
+        val respuesta = _api.readAllTalleres()
+        val talleres = respuesta.body()
 
-        if (response.isSuccessful) {
-            val body = response.body()
-            if (body == null){
-                return  emptyList()
-            }
-            return body.map { it.toModel()}
+        if (!respuesta.isSuccessful || talleres == null) {
+            throw IOException("La API respondio ${respuesta.code()}")
         }
-        return emptyList()
+        return talleres.map { it.toModel() }
         }
     }
