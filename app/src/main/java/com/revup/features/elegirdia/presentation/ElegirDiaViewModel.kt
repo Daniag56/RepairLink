@@ -2,20 +2,29 @@ package com.revup.features.elegirdia.presentation
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import com.revup.core.navigation.Routes
+import com.revup.features.talleres.data.Taller
+import com.revup.features.talleres.data.repository.TalleresRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import java.io.IOException
 import java.time.LocalDate
 import javax.inject.Inject
 
 @HiltViewModel
 class ElegirDiaViewModel @Inject constructor(
-    savedStateHandle: SavedStateHandle
+    savedStateHandle: SavedStateHandle,
+    private val repository: TalleresRepository
 ) : ViewModel() {
     private val ruta = savedStateHandle.toRoute<Routes.ElegirDia>()
     val nombre = ruta.nombre
+
+    private val _state = MutableStateFlow<ElegirDiaState>(ElegirDiaState.Loading)
+    val state = _state.asStateFlow()
 
     private val nombresMeses = listOf(
         "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
@@ -37,7 +46,24 @@ class ElegirDiaViewModel @Inject constructor(
     val semanas = _semanas.asStateFlow()
 
     init {
+        cargarTaller()
         actualizarCalendario()
+    }
+
+    fun cargarTaller(){
+        viewModelScope.launch {
+            _state.value = ElegirDiaState.Loading
+            try {
+                val taller = repository.readTaller(ruta.tallerId)
+                if (taller == null){
+                    _state.value = ElegirDiaState.Error("No se ha encontrado el taller")
+                }else{
+                    _state.value = ElegirDiaState.Success(taller)
+                }
+            }catch (e: IOException){
+                _state.value = ElegirDiaState.Error("No se ha podido cargar el taller")
+            }
+        }
     }
 
     fun onElegirDia(numero: Int){
@@ -101,4 +127,10 @@ class ElegirDiaViewModel @Inject constructor(
         }
         _semanas.value = semanas
     }
+}
+
+sealed interface ElegirDiaState {
+    data object Loading : ElegirDiaState
+    data class Success(val taller: Taller) : ElegirDiaState
+    data class Error(val mensaje: String) : ElegirDiaState
 }

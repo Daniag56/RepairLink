@@ -8,4 +8,7 @@ class TallerRepositoryImpl @Inject constructor(
     private val _remoteDataSource: TalleresRemoteDataSource
 ) : TalleresRepository {
     override suspend fun readAllTalleres(): List<Taller> = _remoteDataSource.readAllTalleres()
+    override suspend fun readTaller(id: Int): Taller? {
+        return _remoteDataSource.readAllTalleres().find { it.id == id }
+    }
 }
