@@ -11,6 +11,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.io.IOException
 import javax.inject.Inject
 
 @HiltViewModel
@@ -32,7 +33,13 @@ class FichaTallerViewModel @Inject constructor(
             _state.value = FichaTallerState.Loading
             try {
                 val taller = repository.readTaller(ruta.tallerId)
-
+                if (taller == null){
+                    _state.value = FichaTallerState.Error("No se ha encontrado el taller")
+                }else{
+                    _state.value = FichaTallerState.Success(taller)
+                }
+            }catch (e: IOException){
+                _state.value = FichaTallerState.Error("No se ha podido cargar el taller")
             }
         }
     }
